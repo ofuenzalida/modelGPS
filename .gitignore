@@ -1,0 +1,41 @@
+### Log que de omiten
+*.log
+*.idea
+.idea/
+*.lock
+*.DS_Store
+websocket.log
+ticket_new.log
+movement_vehicle.log
+www/websocket.log
+www/ticket_new.log
+www/movement_vehicle.log
+*/vendor/
+*/*.log
+
+### JavaScript que se omiten
+www/public/js/app.js
+www/public/assets/js/app.js
+www/public/assets/js/map-tools.js
+www/public/assets/js/theme.js
+www/public/assets/js/aztrack.js
+
+### CSS que se omiten
+www/public/css/main.css
+www/public/assets/css/libs.css
+www/public/assets/css/map-tools.css
+www/public/assets/css/theme.css
+
+### Cache que se omiten
+www/storage/framework/views/*
+
+### Directorio que se omiten
+*/node_modules
+*/node_modules/*
+www/storage/app/public/reports/*
+
+### Archivos bloqueados
+www/package-lock.json
+
+### Archivos de configuraciones
+www/.env
