@@ -1,0 +1,95 @@
+<?php
+
+    /**
+     * Created by Reliese Model.
+     */
+
+    namespace App\Models\Bsa\Move\GpsBsa\MobileFuel;
+
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\SoftDeletes;
+
+    /**
+     * Class LoadModel
+     *
+     * @property int                      $id
+     * @property int|null                 $vehicles_types_id
+     * @property int|null                 $vehicles_id
+     * @property int|null                 $vehicles_informations_id
+     * @property int|null                 $pumps_id
+     * @property int|null                 $guards_id
+     * @property int|null                 $plants_id
+     * @property float|null               $counter_initial
+     * @property float|null               $counter_final
+     * @property float|null               $liters_consumed
+     * @property int|null                 $odometer
+     * @property int|null                 $horometer
+     * @property string|null              $observation
+     * @property Carbon|null              $created_at
+     * @property Carbon|null              $updated_at
+     * @property string|null              $deleted_at
+     *
+     * @property VehiclesType|null        $vehicles_type
+     * @property Guard|null               $guard
+     * @property VehiclesInformation|null $vehicles_information
+     * @property Pump|null                $pump
+     *
+     * @package App\Models\Bsa\Move\GpsBsa\MobileFuel
+     */
+    class LoadModel extends Model
+    {
+        use SoftDeletes;
+
+        protected $connection = 'pgsql_bsa_move_gps_bsa_mobile_fuel';
+        protected $table      = 'load';
+
+        protected $casts = [
+            'vehicles_types_id'        => 'int',
+            'vehicles_id'              => 'int',
+            'vehicles_informations_id' => 'int',
+            'pumps_id'                 => 'int',
+            'guards_id'                => 'int',
+            'plants_id'                => 'int',
+            'counter_initial'          => 'float',
+            'counter_final'            => 'float',
+            'liters_consumed'          => 'float',
+            'odometer'                 => 'int',
+            'horometer'                => 'int',
+        ];
+
+        protected $fillable = [
+            'vehicles_types_id',
+            'vehicles_id',
+            'vehicles_informations_id',
+            'pumps_id',
+            'guards_id',
+            'plants_id',
+            'counter_initial',
+            'counter_final',
+            'liters_consumed',
+            'odometer',
+            'horometer',
+            'observation',
+        ];
+
+        public function vehicles_type()
+        {
+            return $this->belongsTo(VehiclesType::class, 'vehicles_types_id');
+        }
+
+        public function guard()
+        {
+            return $this->belongsTo(Guard::class, 'plants_id');
+        }
+
+        public function vehicles_information()
+        {
+            return $this->belongsTo(VehiclesInformation::class, 'vehicles_informations_id');
+        }
+
+        public function pump()
+        {
+            return $this->belongsTo(Pump::class, 'pumps_id');
+        }
+    }

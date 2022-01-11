@@ -1,28 +1,28 @@
 <?php
 
-/**
- * Created by Reliese Model.
- */
+    /**
+     * Created by Reliese Model.
+     */
 
-namespace App\Models\Bsa\Tracking\Traccar;
+    namespace App\Models\Bsa\Tracking\Traccar;
 
-use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\Model;
 
-/**
- * Class DevicesFakeModel
- * 
- * @property string $uniqueId
- *
- * @package App\Models\Bsa\Tracking\Traccar
- */
-class DevicesFakeModel extends Model
-{
-	protected $connection = 'mysql_tracking_traccar';
-	protected $table = 'devices_fake';
-	public $incrementing = false;
-	public $timestamps = false;
+    /**
+     * Class DevicesFakeModel
+     *
+     * @property string $uniqueId
+     *
+     * @package App\Models\Bsa\Tracking\Traccar
+     */
+    class DevicesFakeModel extends Model
+    {
+        protected $connection   = 'mysql_tracking_traccar';
+        protected $table        = 'devices_fake';
+        public    $incrementing = FALSE;
+        public    $timestamps   = FALSE;
 
-	protected $fillable = [
-		'uniqueId'
-	];
-}
+        protected $fillable = [
+            'uniqueId',
+        ];
+    }
