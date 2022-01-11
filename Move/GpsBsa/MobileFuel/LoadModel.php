@@ -1,8 +1,5 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
 
     namespace App\Models\Bsa\Move\GpsBsa\MobileFuel;
 
@@ -75,21 +72,21 @@
 
         public function vehicles_type()
         {
-            return $this->belongsTo(VehiclesType::class, 'vehicles_types_id');
+            return $this->belongsTo(VehiclesTypeModel::class, 'vehicles_types_id');
         }
 
-        public function guard()
+        public function guardModel()
         {
-            return $this->belongsTo(Guard::class, 'plants_id');
+            return $this->belongsTo(GuardModel::class, 'plants_id');
         }
 
         public function vehicles_information()
         {
-            return $this->belongsTo(VehiclesInformation::class, 'vehicles_informations_id');
+            return $this->belongsTo(VehiclesInformationModel::class, 'vehicles_informations_id');
         }
 
         public function pump()
         {
-            return $this->belongsTo(Pump::class, 'pumps_id');
+            return $this->belongsTo(PumpModel::class, 'pumps_id');
         }
     }
