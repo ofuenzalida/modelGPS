@@ -1,0 +1,107 @@
+<?php
+
+    /**
+     * Created by Reliese Model.
+     */
+
+    namespace App\Models\Bsa\Move\GpsBsa\Public;
+
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Collection;
+    use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\SoftDeletes;
+
+    /**
+     * Class DriverModel
+     *
+     * @property int                         $id
+     * @property string|null                 $rut
+     * @property string                      $name
+     * @property string                      $last_name
+     * @property string|null                 $department
+     * @property int|null                    $blocked
+     * @property string|null                 $position
+     * @property string|null                 $email
+     * @property string|null                 $id_company
+     * @property Carbon|null                 $created_at
+     * @property Carbon|null                 $updated_at
+     * @property string|null                 $deleted_at
+     * @property int|null                    $mobil_number
+     * @property string|null                 $mobil_model
+     * @property string|null                 $mobil_company
+     * @property string|null                 $ptt_username
+     * @property string|null                 $mobil_imei
+     *
+     * @property Collection|Login[]          $logins
+     * @property Collection|MobileAppSo[]    $mobile_app_sos
+     * @property Collection|So[]             $sos
+     * @property Collection|VehiclesRent[]   $vehicles_rents
+     * @property Collection|VehiclesBulk[]   $vehicles_bulks
+     * @property Collection|MobileAppLogin[] $mobile_app_logins
+     * @property Collection|Vehicle[]        $vehicles
+     *
+     * @package App\Models\Bsa\Move\GpsBsa\Public
+     */
+    class DriverModel extends Model
+    {
+        use SoftDeletes;
+
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'drivers';
+
+        protected $casts = [
+            'blocked'      => 'int',
+            'mobil_number' => 'int',
+        ];
+
+        protected $fillable = [
+            'rut',
+            'name',
+            'last_name',
+            'department',
+            'blocked',
+            'position',
+            'email',
+            'id_company',
+            'mobil_number',
+            'mobil_model',
+            'mobil_company',
+            'ptt_username',
+            'mobil_imei',
+        ];
+
+        public function logins()
+        {
+            return $this->hasMany(Login::class, 'drivers_id');
+        }
+
+        public function mobile_app_sos()
+        {
+            return $this->hasMany(MobileAppSo::class, 'drivers_id');
+        }
+
+        public function sos()
+        {
+            return $this->hasMany(So::class, 'drivers_id');
+        }
+
+        public function vehicles_rents()
+        {
+            return $this->hasMany(VehiclesRent::class, 'drivers_id');
+        }
+
+        public function vehicles_bulks()
+        {
+            return $this->hasMany(VehiclesBulk::class, 'drivers_id');
+        }
+
+        public function mobile_app_logins()
+        {
+            return $this->hasMany(MobileAppLogin::class, 'drivers_id');
+        }
+
+        public function vehicles()
+        {
+            return $this->hasMany(Vehicle::class, 'drivers_id');
+        }
+    }
