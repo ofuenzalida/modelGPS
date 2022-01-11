@@ -1,0 +1,48 @@
+<?php
+
+/**
+ * Created by Reliese Model.
+ */
+
+namespace App\Models\Bsa\Move\GpsBsa;
+
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Class CoveragesHasPlantModel
+ * 
+ * @property int $plants_id
+ * @property int $coverages_id
+ * @property int $id
+ * 
+ * @property Plant $plant
+ * @property Coverage $coverage
+ *
+ * @package App\Models\Bsa\Move\GpsBsa
+ */
+class CoveragesHasPlantModel extends Model
+{
+	protected $connection = 'pgsql_bsa_move_gps_bsa';
+	protected $table = 'coverages_has_plants';
+	public $timestamps = false;
+
+	protected $casts = [
+		'plants_id' => 'int',
+		'coverages_id' => 'int'
+	];
+
+	protected $fillable = [
+		'plants_id',
+		'coverages_id'
+	];
+
+	public function plant()
+	{
+		return $this->belongsTo(Plant::class, 'plants_id');
+	}
+
+	public function coverage()
+	{
+		return $this->belongsTo(Coverage::class, 'coverages_id');
+	}
+}
