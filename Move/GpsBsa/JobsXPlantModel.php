@@ -1,13 +1,54 @@
 <?php
 
-namespace App\Models\Bsa\Move\GpsBsa;
+    /**
+     * Created by Reliese Model.
+     */
 
-use App\Models\Bsa\Move\GpsBsa\Base\JobsXPlantModel as BaseJobsXPlantModel;
+    namespace App\Models\Bsa\Move\GpsBsa;
 
-class JobsXPlantModel extends BaseJobsXPlantModel
-{
-	protected $fillable = [
-		'plants_id',
-		'jobs_id'
-	];
-}
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\SoftDeletes;
+
+    /**
+     * Class JobsXPlantModel
+     *
+     * @property int         $id
+     * @property int         $plants_id
+     * @property int         $jobs_id
+     * @property Carbon|null $created_at
+     * @property Carbon|null $updated_at
+     * @property string|null $deleted_at
+     *
+     * @property Plant       $plant
+     * @property Job         $job
+     *
+     * @package App\Models\Bsa\Move\GpsBsa
+     */
+    class JobsXPlantModel extends Model
+    {
+        use SoftDeletes;
+
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'jobs_x_plants';
+
+        protected $casts = [
+            'plants_id' => 'int',
+            'jobs_id'   => 'int',
+        ];
+
+        protected $fillable = [
+            'plants_id',
+            'jobs_id',
+        ];
+
+        public function plant()
+        {
+            return $this->belongsTo(Plant::class, 'plants_id');
+        }
+
+        public function job()
+        {
+            return $this->belongsTo(Job::class, 'jobs_id');
+        }
+    }

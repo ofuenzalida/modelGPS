@@ -1,6 +1,8 @@
 <?php
 
-
+    /**
+     * Created by Reliese Model.
+     */
 
     namespace App\Models\Bsa\Move\GpsBsa\Report;
 

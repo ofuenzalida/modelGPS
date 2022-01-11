@@ -1,5 +1,8 @@
 <?php
 
+    /**
+     * Created by Reliese Model.
+     */
 
     namespace App\Models\Bsa\Move\GpsBsa\MobileFuel;
 
@@ -36,6 +39,6 @@
 
         public function loads()
         {
-            return $this->hasMany(LoadModel::class, 'vehicles_informations_id');
+            return $this->hasMany(Load::class, 'vehicles_informations_id');
         }
     }
