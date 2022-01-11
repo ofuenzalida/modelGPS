@@ -50,7 +50,7 @@
 
         public function devices()
         {
-            return $this->belongsToMany(Device::class, 'sharing_device_pivot')
+            return $this->belongsToMany(DeviceModel::class, 'sharing_device_pivot')
                         ->withPivot('user_id', 'expiration_date', 'active');
         }
     }

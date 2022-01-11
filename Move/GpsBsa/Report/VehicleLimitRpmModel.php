@@ -92,6 +92,6 @@
 
         public function vehicle_workshop_ticket()
         {
-            return $this->belongsTo(VehicleWorkshopTicket::class, 'drivers_id');
+            return $this->belongsTo(VehicleWorkshopTicketModel::class, 'drivers_id');
         }
     }

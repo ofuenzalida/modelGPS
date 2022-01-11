@@ -162,17 +162,17 @@
 
         public function user_driver()
         {
-            return $this->belongsTo(UserDriver::class, 'current_driver_id');
+            return $this->belongsTo(UserDriverModel::class, 'current_driver_id');
         }
 
         public function device_fuel_measurement()
         {
-            return $this->belongsTo(DeviceFuelMeasurement::class, 'fuel_measurement_id');
+            return $this->belongsTo(DeviceFuelMeasurementModel::class, 'fuel_measurement_id');
         }
 
         public function device_icon()
         {
-            return $this->belongsTo(DeviceIcon::class, 'icon_id');
+            return $this->belongsTo(DeviceIconModel::class, 'icon_id');
         }
 
         public function timezone()
@@ -219,17 +219,17 @@
 
         public function reports()
         {
-            return $this->belongsToMany(Report::class, 'report_device_pivot');
+            return $this->belongsToMany(ReportModel::class, 'report_device_pivot');
         }
 
         public function sent_commands()
         {
-            return $this->hasMany(SentCommand::class, 'device_imei', 'imei');
+            return $this->hasMany(SentCommandModel::class, 'device_imei', 'imei');
         }
 
         public function sharings()
         {
-            return $this->belongsToMany(Sharing::class, 'sharing_device_pivot')
+            return $this->belongsToMany(SharingModel::class, 'sharing_device_pivot')
                         ->withPivot('user_id', 'expiration_date', 'active');
         }
 
@@ -240,7 +240,7 @@
 
         public function users()
         {
-            return $this->belongsToMany(User::class, 'user_device_pivot')
+            return $this->belongsToMany(UserModel::class, 'user_device_pivot')
                         ->withPivot('group_id', 'current_driver_id', 'active', 'current_geofences', 'current_events', 'timezone_id');
         }
 

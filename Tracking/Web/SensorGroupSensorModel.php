@@ -96,6 +96,6 @@
 
         public function sensor_group()
         {
-            return $this->belongsTo(SensorGroup::class, 'group_id');
+            return $this->belongsTo(SensorGroupModel::class, 'group_id');
         }
     }

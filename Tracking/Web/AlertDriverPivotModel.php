@@ -41,6 +41,6 @@
 
         public function user_driver()
         {
-            return $this->belongsTo(UserDriver::class, 'driver_id');
+            return $this->belongsTo(UserDriverModel::class, 'driver_id');
         }
     }

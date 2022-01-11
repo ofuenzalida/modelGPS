@@ -36,6 +36,6 @@
 
         public function billing_plan()
         {
-            return $this->belongsTo(BillingPlan::class, 'plan_id');
+            return $this->belongsTo(BillingPlanModel::class, 'plan_id');
         }
     }

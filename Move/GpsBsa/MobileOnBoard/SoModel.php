@@ -54,7 +54,7 @@
 
         public function login()
         {
-            return $this->belongsTo(Login::class, 'drivers_id')
+            return $this->belongsTo(LoginModel::class, 'drivers_id')
                         ->where('logins.id', '=', 'sos.drivers_id')
                         ->where('logins.id', '=', 'sos.drivers_id');
         }

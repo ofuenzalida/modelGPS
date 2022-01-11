@@ -62,7 +62,7 @@
 
         public function login()
         {
-            return $this->belongsTo(Login::class, 'vehicles_id')
+            return $this->belongsTo(LoginModel::class, 'vehicles_id')
                         ->where('logins.id', '=', 'logins.vehicles_id')
                         ->where('logins.id', '=', 'logins.vehicles_id');
         }

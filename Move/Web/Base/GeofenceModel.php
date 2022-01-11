@@ -59,7 +59,7 @@
 
         public function geofence_group()
         {
-            return $this->belongsTo(GeofenceGroup::class, 'group_id');
+            return $this->belongsTo(GeofenceGroupModel::class, 'group_id');
         }
 
         public function user()
@@ -89,6 +89,6 @@
 
         public function reports()
         {
-            return $this->belongsToMany(Report::class, 'report_geofence_pivot');
+            return $this->belongsToMany(ReportModel::class, 'report_geofence_pivot');
         }
     }

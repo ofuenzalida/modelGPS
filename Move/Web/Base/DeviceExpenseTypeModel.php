@@ -28,6 +28,6 @@
 
         public function device_expenses()
         {
-            return $this->hasMany(DeviceExpense::class, 'type_id');
+            return $this->hasMany(DeviceExpenseModel::class, 'type_id');
         }
     }

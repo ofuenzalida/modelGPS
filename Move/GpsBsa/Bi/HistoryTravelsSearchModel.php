@@ -52,6 +52,6 @@
 
         public function history_orders_search()
         {
-            return $this->belongsTo(HistoryOrdersSearch::class, 'vehicles_id');
+            return $this->belongsTo(HistoryOrdersSearchModel::class, 'vehicles_id');
         }
     }

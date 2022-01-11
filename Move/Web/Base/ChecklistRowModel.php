@@ -50,7 +50,7 @@
 
         public function checklist_template_row()
         {
-            return $this->belongsTo(ChecklistTemplateRow::class, 'template_row_id');
+            return $this->belongsTo(ChecklistTemplateRowModel::class, 'template_row_id');
         }
 
         public function checklist_row_history()

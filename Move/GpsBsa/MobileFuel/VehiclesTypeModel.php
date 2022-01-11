@@ -39,6 +39,6 @@
 
         public function loads()
         {
-            return $this->hasMany(Load::class, 'vehicles_types_id');
+            return $this->hasMany(LoadModel::class, 'vehicles_types_id');
         }
     }

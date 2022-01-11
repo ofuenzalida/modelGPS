@@ -55,6 +55,6 @@
 
         public function devices()
         {
-            return $this->hasMany(Device::class, 'icon_id');
+            return $this->hasMany(DeviceModel::class, 'icon_id');
         }
     }

@@ -72,11 +72,11 @@
 
         public function devices()
         {
-            return $this->belongsToMany(Device::class, 'report_device_pivot');
+            return $this->belongsToMany(DeviceModel::class, 'report_device_pivot');
         }
 
         public function geofences()
         {
-            return $this->belongsToMany(Geofence::class, 'report_geofence_pivot');
+            return $this->belongsToMany(GeofenceModel::class, 'report_geofence_pivot');
         }
     }

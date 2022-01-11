@@ -37,16 +37,16 @@
 
         public function checklist_template()
         {
-            return $this->belongsTo(ChecklistTemplate::class, 'template_id');
+            return $this->belongsTo(ChecklistTemplateModel::class, 'template_id');
         }
 
         public function checklist_rows()
         {
-            return $this->hasMany(ChecklistRow::class, 'template_row_id');
+            return $this->hasMany(ChecklistRowModel::class, 'template_row_id');
         }
 
         public function checklist_row_history()
         {
-            return $this->hasOne(ChecklistRowHistory::class, 'template_row_id');
+            return $this->hasOne(ChecklistRowHistoryModel::class, 'template_row_id');
         }
     }

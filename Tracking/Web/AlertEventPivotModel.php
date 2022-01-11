@@ -41,6 +41,6 @@
 
         public function events_custom()
         {
-            return $this->belongsTo(EventsCustom::class, 'event_id');
+            return $this->belongsTo(EventsCustomModel::class, 'event_id');
         }
     }

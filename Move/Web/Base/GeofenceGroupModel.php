@@ -38,6 +38,6 @@
 
         public function geofences()
         {
-            return $this->hasMany(Geofence::class, 'group_id');
+            return $this->hasMany(GeofenceModel::class, 'group_id');
         }
     }

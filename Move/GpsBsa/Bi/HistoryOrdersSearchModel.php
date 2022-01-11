@@ -43,6 +43,6 @@
 
         public function history_orders_search()
         {
-            return $this->belongsTo(HistoryOrdersSearch::class, 'tickets_id');
+            return $this->belongsTo(HistoryOrdersSearchModel::class, 'tickets_id');
         }
     }
