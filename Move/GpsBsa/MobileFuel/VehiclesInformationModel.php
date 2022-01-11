@@ -1,7 +1,6 @@
 <?php
 
 
-
     namespace App\Models\Bsa\Move\GpsBsa\MobileFuel;
 
     use Carbon\Carbon;
@@ -37,6 +36,6 @@
 
         public function loads()
         {
-            return $this->hasMany(Load::class, 'vehicles_informations_id');
+            return $this->hasMany(LoadModel::class, 'vehicles_informations_id');
         }
     }
