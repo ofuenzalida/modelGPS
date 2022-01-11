@@ -1,36 +1,17 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+namespace App\Models\Bsa\Move\GpsBsa;
 
-    namespace App\Models\Bsa\Move\GpsBsa;
+use App\Models\Bsa\Move\GpsBsa\Base\PasswordResetModel as BasePasswordResetModel;
 
-    use Carbon\Carbon;
-    use Illuminate\Database\Eloquent\Model;
+class PasswordResetModel extends BasePasswordResetModel
+{
+	protected $hidden = [
+		'token'
+	];
 
-    /**
-     * Class PasswordResetModel
-     *
-     * @property string      $email
-     * @property string      $token
-     * @property Carbon|null $created_at
-     *
-     * @package App\Models\Bsa\Move\GpsBsa
-     */
-    class PasswordResetModel extends Model
-    {
-        protected $connection   = 'pgsql_bsa_move_gps_bsa';
-        protected $table        = 'password_resets';
-        public    $incrementing = FALSE;
-        public    $timestamps   = FALSE;
-
-        protected $hidden = [
-            'token',
-        ];
-
-        protected $fillable = [
-            'email',
-            'token',
-        ];
-    }
+	protected $fillable = [
+		'email',
+		'token'
+	];
+}

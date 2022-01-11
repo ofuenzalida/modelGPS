@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * Created by Reliese Model.
+ */
+
+namespace App\Models\Bsa\Move\GpsBsa\Base;
+
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Class DailyKeyModel
+ * 
+ * @property int $id
+ * @property string $text
+ * @property Carbon $createdAt
+ * @property Carbon $updatedAt
+ *
+ * @package App\Models\Bsa\Move\GpsBsa\Base
+ */
+class DailyKeyModel extends Model
+{
+	protected $connection = 'pgsql_bsa_move_gps_bsa';
+	protected $table = 'daily_keys';
+	public $timestamps = false;
+
+	protected $dates = [
+		'createdAt',
+		'updatedAt'
+	];
+}
