@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Models\Bsa\Tracking;
+
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Class ReportGeofencePivotModel
+ * 
+ * @property int $report_id
+ * @property int $geofence_id
+ * 
+ * @property Geofence $geofence
+ * @property Report $report
+ *
+ * @package App\Models\Bsa\Tracking
+ */
+class ReportGeofencePivotModel extends Model
+{
+	protected $connection = 'mysql_bsa_tracking';
+	protected $table = 'report_geofence_pivot';
+	public $incrementing = false;
+	public $timestamps = false;
+
+	protected $casts = [
+		'report_id' => 'int',
+		'geofence_id' => 'int'
+	];
+
+	protected $fillable = [
+		'report_id',
+		'geofence_id'
+	];
+
+	public function geofence()
+	{
+		return $this->belongsTo(Geofence::class);
+	}
+
+	public function report()
+	{
+		return $this->belongsTo(Report::class);
+	}
+}
