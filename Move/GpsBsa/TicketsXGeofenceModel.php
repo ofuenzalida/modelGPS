@@ -29,7 +29,7 @@
      *
      * @property Ticket      $ticket
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class TicketsXGeofenceModel extends Model
     {
@@ -65,6 +65,6 @@
 
         public function ticket()
         {
-            return $this->belongsTo(Ticket::class);
+            return $this->belongsTo(TicketModel::class);
         }
     }

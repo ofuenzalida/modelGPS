@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Move\Web\Base;
 
@@ -61,21 +59,21 @@
 
         public function alert_driver_pivot()
         {
-            return $this->hasOne(AlertDriverPivot::class, 'driver_id');
+            return $this->hasOne(AlertDriverPivotModel::class, 'driver_id');
         }
 
         public function devices()
         {
-            return $this->hasMany(Device::class, 'current_driver_id');
+            return $this->hasMany(DeviceModel::class, 'current_driver_id');
         }
 
         public function user_device_pivot()
         {
-            return $this->hasOne(UserDevicePivot::class, 'current_driver_id');
+            return $this->hasOne(UserDevicePivotModel::class, 'current_driver_id');
         }
 
         public function user_driver_position_pivot()
         {
-            return $this->hasOne(UserDriverPositionPivot::class, 'driver_id');
+            return $this->hasOne(UserDriverPositionPivotModel::class, 'driver_id');
         }
     }

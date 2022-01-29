@@ -31,7 +31,7 @@
      * @property Ticket|null  $ticket
      * @property Plant|null   $plant
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class TicketsMovementModel extends Model
     {
@@ -60,16 +60,16 @@
 
         public function vehicle()
         {
-            return $this->belongsTo(Vehicle::class, 'vehicles_id');
+            return $this->belongsTo(VehicleModel::class, 'vehicles_id');
         }
 
         public function ticket()
         {
-            return $this->belongsTo(Ticket::class, 'tickets_id');
+            return $this->belongsTo(TicketModel::class, 'tickets_id');
         }
 
         public function plant()
         {
-            return $this->belongsTo(Plant::class, 'plants_id');
+            return $this->belongsTo(PlantModel::class, 'plants_id');
         }
     }

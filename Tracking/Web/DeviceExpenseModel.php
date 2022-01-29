@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Tracking\Web;
 
@@ -69,7 +67,7 @@
 
         public function device_expense_type()
         {
-            return $this->belongsTo(DeviceExpenseType::class, 'type_id');
+            return $this->belongsTo(DeviceExpenseTypeModel::class, 'type_id');
         }
 
         public function user()

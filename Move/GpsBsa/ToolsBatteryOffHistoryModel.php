@@ -27,7 +27,7 @@
      *
      * @property Plant|null  $plant
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class ToolsBatteryOffHistoryModel extends Model
     {
@@ -59,6 +59,6 @@
 
         public function plant()
         {
-            return $this->belongsTo(Plant::class, 'plants_id');
+            return $this->belongsTo(PlantModel::class, 'plants_id');
         }
     }

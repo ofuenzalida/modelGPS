@@ -40,7 +40,7 @@
      * @property Collection|MobileAppLogin[] $mobile_app_logins
      * @property Collection|Vehicle[]        $vehicles
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class DriverModel extends Model
     {
@@ -72,36 +72,36 @@
 
         public function logins()
         {
-            return $this->hasMany(Login::class, 'drivers_id');
+            return $this->hasMany(LoginModel::class, 'drivers_id');
         }
 
         public function mobile_app_sos()
         {
-            return $this->hasMany(MobileAppSo::class, 'drivers_id');
+            return $this->hasMany(MobileAppSoModel::class, 'drivers_id');
         }
 
         public function sos()
         {
-            return $this->hasMany(So::class, 'drivers_id');
+            return $this->hasMany(SoModel::class, 'drivers_id');
         }
 
         public function vehicles_rents()
         {
-            return $this->hasMany(VehiclesRent::class, 'drivers_id');
+            return $this->hasMany(VehiclesRentModel::class, 'drivers_id');
         }
 
         public function vehicles_bulks()
         {
-            return $this->hasMany(VehiclesBulk::class, 'drivers_id');
+            return $this->hasMany(VehiclesBulkModel::class, 'drivers_id');
         }
 
         public function mobile_app_logins()
         {
-            return $this->hasMany(MobileAppLogin::class, 'drivers_id');
+            return $this->hasMany(MobileAppLoginModel::class, 'drivers_id');
         }
 
         public function vehicles()
         {
-            return $this->hasMany(Vehicle::class, 'drivers_id');
+            return $this->hasMany(VehicleModel::class, 'drivers_id');
         }
     }

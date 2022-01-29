@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Tracking\Web;
 
@@ -53,7 +51,7 @@
 
         public function billing_plan_permission()
         {
-            return $this->hasOne(BillingPlanPermission::class, 'plan_id');
+            return $this->hasOne(BillingPlanPermissionModel::class, 'plan_id');
         }
 
         public function subscriptions()

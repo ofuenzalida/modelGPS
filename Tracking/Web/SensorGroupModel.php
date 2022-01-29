@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Tracking\Web;
 
@@ -37,6 +35,6 @@
 
         public function sensor_group_sensors()
         {
-            return $this->hasMany(SensorGroupSensor::class, 'group_id');
+            return $this->hasMany(SensorGroupSensorModel::class, 'group_id');
         }
     }

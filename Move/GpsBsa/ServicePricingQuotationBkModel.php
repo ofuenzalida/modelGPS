@@ -27,7 +27,7 @@
      *
      * @property ServicePricingQuotation $service_pricing_quotation
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class ServicePricingQuotationBkModel extends Model
     {
@@ -53,6 +53,6 @@
 
         public function service_pricing_quotation()
         {
-            return $this->belongsTo(ServicePricingQuotation::class, 'pricing_quotation_id');
+            return $this->belongsTo(ServicePricingQuotationModel::class, 'pricing_quotation_id');
         }
     }

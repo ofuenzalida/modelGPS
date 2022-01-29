@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Tracking\Web;
 
@@ -43,6 +41,6 @@
 
         public function geofences()
         {
-            return $this->hasMany(Geofence::class, 'group_id');
+            return $this->hasMany(GeofenceModel::class, 'group_id');
         }
     }

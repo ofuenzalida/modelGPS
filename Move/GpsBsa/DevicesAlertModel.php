@@ -32,7 +32,7 @@
      * @property Collection|AlertsGeofence[]  $alerts_geofences
      * @property Collection|DevicesHasAlert[] $devices_has_alerts
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class DevicesAlertModel extends Model
     {
@@ -69,11 +69,11 @@
 
         public function alerts_geofences()
         {
-            return $this->hasMany(AlertsGeofence::class, 'alerts_id');
+            return $this->hasMany(AlertsGeofenceModel::class, 'alerts_id');
         }
 
         public function devices_has_alerts()
         {
-            return $this->hasMany(DevicesHasAlert::class, 'alerts_id');
+            return $this->hasMany(DevicesHasAlertModel::class, 'alerts_id');
         }
     }

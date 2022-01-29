@@ -45,7 +45,7 @@
      *
      * @property Vehicle|null $vehicle
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class VehiclesHistoryModel extends Model
     {
@@ -100,6 +100,6 @@
 
         public function vehicle()
         {
-            return $this->belongsTo(Vehicle::class, 'vehicles_id');
+            return $this->belongsTo(VehicleModel::class, 'vehicles_id');
         }
     }

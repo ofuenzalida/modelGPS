@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Move\Web\Base;
 
@@ -57,12 +55,12 @@
 
         public function device_service()
         {
-            return $this->belongsTo(DeviceService::class, 'service_id');
+            return $this->belongsTo(DeviceServiceModel::class, 'service_id');
         }
 
         public function checklist_template()
         {
-            return $this->belongsTo(ChecklistTemplate::class, 'template_id');
+            return $this->belongsTo(ChecklistTemplateModel::class, 'template_id');
         }
 
         public function checklist_row_history()

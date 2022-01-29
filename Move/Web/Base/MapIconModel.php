@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Move\Web\Base;
 
@@ -35,7 +33,7 @@
 
         public function users()
         {
-            return $this->belongsToMany(User::class, 'user_map_icons')
+            return $this->belongsToMany(UserModel::class, 'user_map_icons')
                         ->withPivot('id', 'active', 'name', 'description', 'coordinates')
                         ->withTimestamps();
         }

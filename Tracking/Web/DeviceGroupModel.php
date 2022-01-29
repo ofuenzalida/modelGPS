@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Tracking\Web;
 
@@ -42,6 +40,6 @@
 
         public function user_device_pivot()
         {
-            return $this->hasOne(UserDevicePivot::class, 'group_id');
+            return $this->hasOne(UserDevicePivotModel::class, 'group_id');
         }
     }

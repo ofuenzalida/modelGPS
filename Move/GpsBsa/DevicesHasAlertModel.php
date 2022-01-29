@@ -1,13 +1,48 @@
 <?php
 
-namespace App\Models\Bsa\Move\GpsBsa;
+    /**
+     * Created by Reliese Model.
+     */
 
-use App\Models\Bsa\Move\GpsBsa\Base\DevicesHasAlertModel as BaseDevicesHasAlertModel;
+    namespace App\Models\Bsa\Move\GpsBsa;
 
-class DevicesHasAlertModel extends BaseDevicesHasAlertModel
-{
-	protected $fillable = [
-		'devices_id',
-		'alerts_id'
-	];
-}
+    use Illuminate\Database\Eloquent\Model;
+
+    /**
+     * Class DevicesHasAlertModel
+     *
+     * @property int          $devices_id
+     * @property int          $alerts_id
+     * @property int          $id
+     *
+     * @property Device       $device
+     * @property DevicesAlert $devices_alert
+     *
+     * @package App\Models\Bsa\Move\GpsBsa\Public
+     */
+    class DevicesHasAlertModel extends Model
+    {
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'devices_has_alerts';
+        public    $timestamps = FALSE;
+
+        protected $casts = [
+            'devices_id' => 'int',
+            'alerts_id'  => 'int',
+        ];
+
+        protected $fillable = [
+            'devices_id',
+            'alerts_id',
+        ];
+
+        public function device()
+        {
+            return $this->belongsTo(DeviceModel::class, 'devices_id');
+        }
+
+        public function devices_alert()
+        {
+            return $this->belongsTo(DevicesAlertModel::class, 'alerts_id');
+        }
+    }

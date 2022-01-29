@@ -50,7 +50,7 @@
      * @property VehiclesType|null $vehicles_type
      * @property Driver|null       $driver
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class VehiclesRentModel extends Model
     {
@@ -116,16 +116,16 @@
 
         public function plant()
         {
-            return $this->belongsTo(Plant::class, 'plants_id');
+            return $this->belongsTo(PlantModel::class, 'plants_id');
         }
 
         public function vehicles_type()
         {
-            return $this->belongsTo(VehiclesType::class, 'vehicles_types_id');
+            return $this->belongsTo(VehiclesTypeModel::class, 'vehicles_types_id');
         }
 
         public function driver()
         {
-            return $this->belongsTo(Driver::class, 'drivers_id');
+            return $this->belongsTo(DriverModel::class, 'drivers_id');
         }
     }

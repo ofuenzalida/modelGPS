@@ -18,7 +18,7 @@
      * @property User     $user
      * @property Workshop $workshop
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class UsersHasWorkshopModel extends Model
     {
@@ -38,11 +38,11 @@
 
         public function user()
         {
-            return $this->belongsTo(User::class, 'users_id');
+            return $this->belongsTo(UserModel::class, 'users_id');
         }
 
         public function workshop()
         {
-            return $this->belongsTo(Workshop::class, 'workshops_id');
+            return $this->belongsTo(WorkshopModel::class, 'workshops_id');
         }
     }

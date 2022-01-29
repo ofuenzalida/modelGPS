@@ -28,7 +28,7 @@
      * @property Collection|MobileFuelLogin[] $mobile_fuel_logins
      * @property Collection|MobileFuelPump[]  $mobile_fuel_pumps
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class MobileFuelGuardModel extends Model
     {
@@ -53,11 +53,11 @@
 
         public function mobile_fuel_logins()
         {
-            return $this->hasMany(MobileFuelLogin::class, 'guards_id');
+            return $this->hasMany(MobileFuelLoginModel::class, 'guards_id');
         }
 
         public function mobile_fuel_pumps()
         {
-            return $this->hasMany(MobileFuelPump::class, 'guards_id');
+            return $this->hasMany(MobileFuelPumpModel::class, 'guards_id');
         }
     }

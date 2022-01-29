@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Move\Web\Base;
 
@@ -47,7 +45,7 @@
 
         public function device()
         {
-            return $this->belongsTo(Device::class, 'device_imei', 'imei');
+            return $this->belongsTo(DeviceModel::class, 'device_imei', 'imei');
         }
 
         public function user()

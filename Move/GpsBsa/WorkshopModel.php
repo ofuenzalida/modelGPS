@@ -26,7 +26,7 @@
      * @property WorkshopsGeofence $workshops_geofence
      * @property Collection|User[] $users
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class WorkshopModel extends Model
     {
@@ -48,12 +48,12 @@
 
         public function workshops_geofence()
         {
-            return $this->belongsTo(WorkshopsGeofence::class, 'workshops_geofences_id');
+            return $this->belongsTo(WorkshopsGeofenceModel::class, 'workshops_geofences_id');
         }
 
         public function users()
         {
-            return $this->belongsToMany(User::class, 'users_has_workshops', 'workshops_id', 'users_id')
+            return $this->belongsToMany(UserModel::class, 'users_has_workshops', 'workshops_id', 'users_id')
                         ->withPivot('id');
         }
     }

@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+    
 
     namespace App\Models\Bsa\Tracking\Web;
 
@@ -57,7 +55,7 @@
 
         public function user_driver()
         {
-            return $this->belongsTo(UserDriver::class, 'current_driver_id');
+            return $this->belongsTo(UserDriverModel::class, 'current_driver_id');
         }
 
         public function device()
@@ -67,7 +65,7 @@
 
         public function device_group()
         {
-            return $this->belongsTo(DeviceGroup::class, 'group_id');
+            return $this->belongsTo(DeviceGroupModel::class, 'group_id');
         }
 
         public function timezone()

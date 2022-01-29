@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Tracking\Web;
 
@@ -94,11 +92,11 @@
 
         public function checklists()
         {
-            return $this->hasMany(Checklist::class, 'service_id');
+            return $this->hasMany(ChecklistModel::class, 'service_id');
         }
 
         public function checklist_histories()
         {
-            return $this->hasMany(ChecklistHistory::class, 'service_id');
+            return $this->hasMany(ChecklistHistoryModel::class, 'service_id');
         }
     }

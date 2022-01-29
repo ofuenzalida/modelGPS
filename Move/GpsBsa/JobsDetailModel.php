@@ -38,7 +38,7 @@
      *
      * @property Job|null    $job
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class JobsDetailModel extends Model
     {
@@ -85,6 +85,6 @@
 
         public function job()
         {
-            return $this->belongsTo(Job::class, 'jobs_id');
+            return $this->belongsTo(JobModel::class, 'jobs_id');
         }
     }

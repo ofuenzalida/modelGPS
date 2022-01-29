@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Move\Web\Base;
 
@@ -33,6 +31,6 @@
 
         public function devices()
         {
-            return $this->hasMany(Device::class, 'fuel_measurement_id');
+            return $this->hasMany(DeviceModel::class, 'fuel_measurement_id');
         }
     }

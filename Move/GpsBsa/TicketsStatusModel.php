@@ -56,7 +56,7 @@
      *
      * @property Ticket      $ticket
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class TicketsStatusModel extends Model
     {
@@ -144,6 +144,6 @@
 
         public function ticket()
         {
-            return $this->belongsTo(Ticket::class, 'tickets_id');
+            return $this->belongsTo(TicketModel::class, 'tickets_id');
         }
     }

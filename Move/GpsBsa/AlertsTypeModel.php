@@ -25,7 +25,7 @@
      * @property Collection|DevicesAlert[]         $devices_alerts
      * @property Collection|WorkshopsAlert[]       $workshops_alerts
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class AlertsTypeModel extends Model
     {

@@ -27,7 +27,7 @@
      * @property Carbon|null $created_at
      * @property Carbon|null $updated_at
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class AuditModel extends Model
     {

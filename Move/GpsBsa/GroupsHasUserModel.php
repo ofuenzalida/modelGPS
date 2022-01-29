@@ -18,7 +18,7 @@
      * @property Group $group
      * @property User  $user
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class GroupsHasUserModel extends Model
     {
@@ -38,11 +38,11 @@
 
         public function group()
         {
-            return $this->belongsTo(Group::class, 'groups_id');
+            return $this->belongsTo(GroupModel::class, 'groups_id');
         }
 
         public function user()
         {
-            return $this->belongsTo(User::class, 'users_id');
+            return $this->belongsTo(UserModel::class, 'users_id');
         }
     }

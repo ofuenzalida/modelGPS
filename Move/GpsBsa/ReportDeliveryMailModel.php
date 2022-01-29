@@ -1,13 +1,48 @@
 <?php
 
-namespace App\Models\Bsa\Move\GpsBsa;
+    /**
+     * Created by Reliese Model.
+     */
 
-use App\Models\Bsa\Move\GpsBsa\Base\ReportDeliveryMailModel as BaseReportDeliveryMailModel;
+    namespace App\Models\Bsa\Move\GpsBsa;
 
-class ReportDeliveryMailModel extends BaseReportDeliveryMailModel
-{
-	protected $fillable = [
-		'configuration_delivery_mails_id',
-		'send'
-	];
-}
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\SoftDeletes;
+
+    /**
+     * Class ReportDeliveryMailModel
+     *
+     * @property int                            $id
+     * @property int|null                       $configuration_delivery_mails_id
+     * @property bool                           $send
+     * @property Carbon|null                    $created_at
+     * @property Carbon|null                    $updated_at
+     * @property string|null                    $deleted_at
+     *
+     * @property ConfigurationDeliveryMail|null $configuration_delivery_mail
+     *
+     * @package App\Models\Bsa\Move\GpsBsa\Public
+     */
+    class ReportDeliveryMailModel extends Model
+    {
+        use SoftDeletes;
+
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'report_delivery_mails';
+
+        protected $casts = [
+            'configuration_delivery_mails_id' => 'int',
+            'send'                            => 'bool',
+        ];
+
+        protected $fillable = [
+            'configuration_delivery_mails_id',
+            'send',
+        ];
+
+        public function configuration_delivery_mail()
+        {
+            return $this->belongsTo(ConfigurationDeliveryMailModel::class, 'configuration_delivery_mails_id');
+        }
+    }

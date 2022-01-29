@@ -1,8 +1,6 @@
 <?php
 
-    /**
-     * Created by Reliese Model.
-     */
+
 
     namespace App\Models\Bsa\Move\Web\Base;
 
@@ -38,11 +36,11 @@
 
         public function alert_event_pivot()
         {
-            return $this->hasOne(AlertEventPivot::class, 'event_id');
+            return $this->hasOne(AlertEventPivotModel::class, 'event_id');
         }
 
         public function event_custom_tag()
         {
-            return $this->hasOne(EventCustomTag::class, 'event_custom_id');
+            return $this->hasOne(EventCustomTagModel::class, 'event_custom_id');
         }
     }

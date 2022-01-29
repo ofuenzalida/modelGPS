@@ -31,7 +31,7 @@
      * @property WorkshopsGeofence $workshops_geofence
      * @property AlertsType        $alerts_type
      *
-     * @package App\Models\Bsa\Move\GpsBsa
+     * @package App\Models\Bsa\Move\GpsBsa\Public
      */
     class WorkshopsAlertModel extends Model
     {
@@ -65,7 +65,7 @@
 
         public function workshops_geofence()
         {
-            return $this->belongsTo(WorkshopsGeofence::class, 'workshops_geofences_id');
+            return $this->belongsTo(WorkshopsGeofenceModel::class, 'workshops_geofences_id');
         }
 
         public function alerts_type()
