@@ -60,16 +60,16 @@ class DeviceExpenseModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 
 	public function device_expense_type()
 	{
-		return $this->belongsTo(DeviceExpenseType::class, 'type_id');
+		return $this->belongsTo(DeviceExpenseTypeModel::class, 'type_id');
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 }

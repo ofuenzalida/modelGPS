@@ -34,11 +34,11 @@ class CoveragesHasPlantModel extends Model
 
 	public function plant()
 	{
-		return $this->belongsTo(Plant::class, 'plants_id');
+		return $this->belongsTo(PlantModel::class, 'plants_id');
 	}
 
 	public function coverage()
 	{
-		return $this->belongsTo(Coverage::class, 'coverages_id');
+		return $this->belongsTo(CoverageModel::class, 'coverages_id');
 	}
 }

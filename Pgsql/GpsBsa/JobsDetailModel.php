@@ -80,6 +80,6 @@ class JobsDetailModel extends Model
 
 	public function job()
 	{
-		return $this->belongsTo(Job::class, 'jobs_id');
+		return $this->belongsTo(JobModel::class, 'jobs_id');
 	}
 }

@@ -42,11 +42,11 @@ class TicketsHasCoveragesHasPlantModel extends Model
 
 	public function coverage()
 	{
-		return $this->belongsTo(Coverage::class, 'coverages_id');
+		return $this->belongsTo(CoverageModel::class, 'coverages_id');
 	}
 
 	public function ticket()
 	{
-		return $this->belongsTo(Ticket::class, 'tickets_id');
+		return $this->belongsTo(TicketModel::class, 'tickets_id');
 	}
 }

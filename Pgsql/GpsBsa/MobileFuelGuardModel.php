@@ -48,11 +48,11 @@ class MobileFuelGuardModel extends Model
 
 	public function mobile_fuel_logins()
 	{
-		return $this->hasMany(MobileFuelLogin::class, 'guards_id');
+		return $this->hasMany(MobileFuelLoginModel::class, 'guards_id');
 	}
 
 	public function mobile_fuel_pumps()
 	{
-		return $this->hasMany(MobileFuelPump::class, 'guards_id');
+		return $this->hasMany(MobileFuelPumpModel::class, 'guards_id');
 	}
 }

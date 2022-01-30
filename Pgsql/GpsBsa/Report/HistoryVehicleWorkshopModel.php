@@ -30,8 +30,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class HistoryVehicleWorkshopModel extends Model
 {
 	use SoftDeletes;
-	protected $connection = 'pgsql_bsa_move_gps_bsa_report';
-	protected $table = 'history_vehicle_workshop';
+	protected $connection = 'pgsql_bsa_move_gps_bsa';
+	protected $table = 'report.history_vehicle_workshop';
 
 	protected $casts = [
 		'vehicles_id' => 'int',
@@ -53,11 +53,11 @@ class HistoryVehicleWorkshopModel extends Model
 
 	public function vehicle_workshop()
 	{
-		return $this->belongsTo(VehicleWorkshop::class, 'tickets_id');
+		return $this->belongsTo(VehicleWorkshopModel::class, 'tickets_id');
 	}
 
 	public function history_vehicle_event_workshops()
 	{
-		return $this->hasMany(HistoryVehicleEventWorkshop::class);
+		return $this->hasMany(HistoryVehicleEventWorkshopModel::class);
 	}
 }

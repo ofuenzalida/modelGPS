@@ -33,6 +33,6 @@ class PositionGeofenceModel extends Model
 
 	public function geofence()
 	{
-		return $this->belongsTo(Geofence::class);
+		return $this->belongsTo(GeofenceModel::class);
 	}
 }

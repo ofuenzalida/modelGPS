@@ -56,21 +56,21 @@ class ChecklistRowHistoryModel extends Model
 
 	public function checklist_history()
 	{
-		return $this->belongsTo(ChecklistHistory::class);
+		return $this->belongsTo(ChecklistHistoryModel::class);
 	}
 
 	public function checklist()
 	{
-		return $this->belongsTo(Checklist::class);
+		return $this->belongsTo(ChecklistModel::class);
 	}
 
 	public function checklist_row()
 	{
-		return $this->belongsTo(ChecklistRow::class);
+		return $this->belongsTo(ChecklistRowModel::class);
 	}
 
 	public function checklist_template_row()
 	{
-		return $this->belongsTo(ChecklistTemplateRow::class, 'template_row_id');
+		return $this->belongsTo(ChecklistTemplateRowModel::class, 'template_row_id');
 	}
 }

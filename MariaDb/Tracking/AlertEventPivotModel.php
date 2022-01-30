@@ -34,11 +34,11 @@ class AlertEventPivotModel extends Model
 
 	public function alert()
 	{
-		return $this->belongsTo(Alert::class);
+		return $this->belongsTo(AlertModel::class);
 	}
 
 	public function events_custom()
 	{
-		return $this->belongsTo(EventsCustom::class, 'event_id');
+		return $this->belongsTo(EventsCustomModel::class, 'event_id');
 	}
 }

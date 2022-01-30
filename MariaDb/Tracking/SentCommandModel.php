@@ -54,11 +54,11 @@ class SentCommandModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class, 'device_imei', 'imei');
+		return $this->belongsTo(DeviceModel::class, 'device_imei', 'imei');
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 }

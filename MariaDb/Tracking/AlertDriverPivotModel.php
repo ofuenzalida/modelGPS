@@ -34,11 +34,11 @@ class AlertDriverPivotModel extends Model
 
 	public function alert()
 	{
-		return $this->belongsTo(Alert::class);
+		return $this->belongsTo(AlertModel::class);
 	}
 
 	public function user_driver()
 	{
-		return $this->belongsTo(UserDriver::class, 'driver_id');
+		return $this->belongsTo(UserDriverModel::class, 'driver_id');
 	}
 }

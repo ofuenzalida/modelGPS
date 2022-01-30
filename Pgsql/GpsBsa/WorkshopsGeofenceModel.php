@@ -39,11 +39,11 @@ class WorkshopsGeofenceModel extends Model
 
 	public function workshops()
 	{
-		return $this->hasMany(Workshop::class, 'workshops_geofences_id');
+		return $this->hasMany(WorkshopModel::class, 'workshops_geofences_id');
 	}
 
 	public function workshops_alerts()
 	{
-		return $this->hasMany(WorkshopsAlert::class, 'workshops_geofences_id');
+		return $this->hasMany(WorkshopsAlertModel::class, 'workshops_geofences_id');
 	}
 }

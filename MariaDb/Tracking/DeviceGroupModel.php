@@ -33,11 +33,11 @@ class DeviceGroupModel extends Model
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 
 	public function user_device_pivot()
 	{
-		return $this->hasOne(UserDevicePivot::class, 'group_id');
+		return $this->hasOne(UserDevicePivotModel::class, 'group_id');
 	}
 }

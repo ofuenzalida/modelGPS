@@ -144,164 +144,164 @@ class UserModel extends Model
 
 	public function billing_plan()
 	{
-		return $this->belongsTo(BillingPlan::class);
+		return $this->belongsTo(BillingPlanModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class, 'manager_id');
+		return $this->belongsTo(UserModel::class, 'manager_id');
 	}
 
 	public function alerts()
 	{
-		return $this->hasMany(Alert::class);
+		return $this->hasMany(AlertModel::class);
 	}
 
 	public function command_schedules()
 	{
-		return $this->hasMany(CommandSchedule::class);
+		return $this->hasMany(CommandScheduleModel::class);
 	}
 
 	public function device_expenses()
 	{
-		return $this->hasMany(DeviceExpense::class);
+		return $this->hasMany(DeviceExpenseModel::class);
 	}
 
 	public function device_groups()
 	{
-		return $this->hasMany(DeviceGroup::class);
+		return $this->hasMany(DeviceGroupModel::class);
 	}
 
 	public function device_icons()
 	{
-		return $this->hasMany(DeviceIcon::class);
+		return $this->hasMany(DeviceIconModel::class);
 	}
 
 	public function device_sensors()
 	{
-		return $this->hasMany(DeviceSensor::class);
+		return $this->hasMany(DeviceSensorModel::class);
 	}
 
 	public function device_services()
 	{
-		return $this->hasMany(DeviceService::class);
+		return $this->hasMany(DeviceServiceModel::class);
 	}
 
 	public function devices()
 	{
-		return $this->belongsToMany(Device::class, 'user_device_pivot')
+		return $this->belongsToMany(DeviceModel::class, 'user_device_pivot')
 					->withPivot('group_id', 'current_driver_id', 'active', 'current_geofences', 'current_events', 'timezone_id');
 	}
 
 	public function events()
 	{
-		return $this->hasMany(Event::class);
+		return $this->hasMany(EventModel::class);
 	}
 
 	public function fcm_tokens()
 	{
-		return $this->hasMany(FcmToken::class);
+		return $this->hasMany(FcmTokenModel::class);
 	}
 
 	public function geofence_groups()
 	{
-		return $this->hasMany(GeofenceGroup::class);
+		return $this->hasMany(GeofenceGroupModel::class);
 	}
 
 	public function geofences()
 	{
-		return $this->hasMany(Geofence::class);
+		return $this->hasMany(GeofenceModel::class);
 	}
 
 	public function report_logs()
 	{
-		return $this->hasMany(ReportLog::class);
+		return $this->hasMany(ReportLogModel::class);
 	}
 
 	public function reports()
 	{
-		return $this->hasMany(Report::class);
+		return $this->hasMany(ReportModel::class);
 	}
 
 	public function routes()
 	{
-		return $this->hasMany(Route::class);
+		return $this->hasMany(RouteModel::class);
 	}
 
 	public function schedules()
 	{
-		return $this->hasMany(Schedule::class);
+		return $this->hasMany(ScheduleModel::class);
 	}
 
 	public function send_queues()
 	{
-		return $this->hasMany(SendQueue::class);
+		return $this->hasMany(SendQueueModel::class);
 	}
 
 	public function sent_commands()
 	{
-		return $this->hasMany(SentCommand::class);
+		return $this->hasMany(SentCommandModel::class);
 	}
 
 	public function sharings()
 	{
-		return $this->hasMany(Sharing::class);
+		return $this->hasMany(SharingModel::class);
 	}
 
 	public function sharing_device_pivot()
 	{
-		return $this->hasOne(SharingDevicePivot::class);
+		return $this->hasOne(SharingDevicePivotModel::class);
 	}
 
 	public function sms_events_queues()
 	{
-		return $this->hasMany(SmsEventsQueue::class);
+		return $this->hasMany(SmsEventsQueueModel::class);
 	}
 
 	public function subscriptions()
 	{
-		return $this->hasMany(Subscription::class);
+		return $this->hasMany(SubscriptionModel::class);
 	}
 
 	public function tasks()
 	{
-		return $this->hasMany(Task::class);
+		return $this->hasMany(TaskModel::class);
 	}
 
 	public function user_drivers()
 	{
-		return $this->hasMany(UserDriver::class);
+		return $this->hasMany(UserDriverModel::class);
 	}
 
 	public function user_gprs_templates()
 	{
-		return $this->hasMany(UserGprsTemplate::class);
+		return $this->hasMany(UserGprsTemplateModel::class);
 	}
 
 	public function map_icons()
 	{
-		return $this->belongsToMany(MapIcon::class, 'user_map_icons')
+		return $this->belongsToMany(MapIconModel::class, 'user_map_icons')
 					->withPivot('id', 'active', 'name', 'description', 'coordinates')
 					->withTimestamps();
 	}
 
 	public function user_permission()
 	{
-		return $this->hasOne(UserPermission::class);
+		return $this->hasOne(UserPermissionModel::class);
 	}
 
 	public function user_sms_templates()
 	{
-		return $this->hasMany(UserSmsTemplate::class);
+		return $this->hasMany(UserSmsTemplateModel::class);
 	}
 
 	public function users()
 	{
-		return $this->hasMany(User::class, 'manager_id');
+		return $this->hasMany(UserModel::class, 'manager_id');
 	}
 
 	public function users_dsts()
 	{
-		return $this->hasMany(UsersDst::class);
+		return $this->hasMany(UsersDstModel::class);
 	}
 }

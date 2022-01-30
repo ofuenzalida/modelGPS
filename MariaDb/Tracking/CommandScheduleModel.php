@@ -40,12 +40,12 @@ class CommandScheduleModel extends Model
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 
 	public function devices()
 	{
-		return $this->belongsToMany(Device::class)
+		return $this->belongsToMany(DeviceModel::class)
 					->withPivot('id')
 					->withTimestamps();
 	}

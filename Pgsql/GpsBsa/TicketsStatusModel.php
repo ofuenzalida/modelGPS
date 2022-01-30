@@ -139,6 +139,6 @@ class TicketsStatusModel extends Model
 
 	public function ticket()
 	{
-		return $this->belongsTo(Ticket::class, 'tickets_id');
+		return $this->belongsTo(TicketModel::class, 'tickets_id');
 	}
 }

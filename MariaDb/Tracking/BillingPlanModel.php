@@ -49,16 +49,16 @@ class BillingPlanModel extends Model
 
 	public function billing_plan_permission()
 	{
-		return $this->hasOne(BillingPlanPermission::class, 'plan_id');
+		return $this->hasOne(BillingPlanPermissionModel::class, 'plan_id');
 	}
 
 	public function subscriptions()
 	{
-		return $this->hasMany(Subscription::class);
+		return $this->hasMany(SubscriptionModel::class);
 	}
 
 	public function users()
 	{
-		return $this->hasMany(User::class);
+		return $this->hasMany(UserModel::class);
 	}
 }

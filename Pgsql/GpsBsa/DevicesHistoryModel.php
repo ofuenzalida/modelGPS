@@ -68,6 +68,6 @@ class DevicesHistoryModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class, 'devices_id');
+		return $this->belongsTo(DeviceModel::class, 'devices_id');
 	}
 }

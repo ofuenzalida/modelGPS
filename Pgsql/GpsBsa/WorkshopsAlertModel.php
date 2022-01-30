@@ -60,11 +60,11 @@ class WorkshopsAlertModel extends Model
 
 	public function workshops_geofence()
 	{
-		return $this->belongsTo(WorkshopsGeofence::class, 'workshops_geofences_id');
+		return $this->belongsTo(WorkshopsGeofenceModel::class, 'workshops_geofences_id');
 	}
 
 	public function alerts_type()
 	{
-		return $this->belongsTo(AlertsType::class);
+		return $this->belongsTo(AlertsTypeModel::class);
 	}
 }

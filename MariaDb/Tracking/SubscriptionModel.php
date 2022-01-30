@@ -49,11 +49,11 @@ class SubscriptionModel extends Model
 
 	public function billing_plan()
 	{
-		return $this->belongsTo(BillingPlan::class);
+		return $this->belongsTo(BillingPlanModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 }

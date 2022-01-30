@@ -50,6 +50,6 @@ class AlertFuelConsumptionModel extends Model
 
 	public function alert()
 	{
-		return $this->belongsTo(Alert::class);
+		return $this->belongsTo(AlertModel::class);
 	}
 }

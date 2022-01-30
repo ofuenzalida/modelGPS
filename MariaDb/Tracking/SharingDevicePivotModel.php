@@ -48,16 +48,16 @@ class SharingDevicePivotModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 
 	public function sharing()
 	{
-		return $this->belongsTo(Sharing::class);
+		return $this->belongsTo(SharingModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 }

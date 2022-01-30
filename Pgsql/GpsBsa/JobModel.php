@@ -81,13 +81,13 @@ class JobModel extends Model
 
 	public function plants()
 	{
-		return $this->belongsToMany(Plant::class, 'jobs_x_plants', 'jobs_id', 'plants_id')
+		return $this->belongsToMany(PlantModel::class, 'jobs_x_plants', 'jobs_id', 'plants_id')
 					->withPivot('id', 'deleted_at')
 					->withTimestamps();
 	}
 
 	public function jobs_details()
 	{
-		return $this->hasMany(JobsDetail::class, 'jobs_id');
+		return $this->hasMany(JobsDetailModel::class, 'jobs_id');
 	}
 }

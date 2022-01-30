@@ -56,16 +56,16 @@ class SimcardModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class, 'devices_id');
+		return $this->belongsTo(DeviceModel::class, 'devices_id');
 	}
 
 	public function company_phone()
 	{
-		return $this->belongsTo(CompanyPhone::class);
+		return $this->belongsTo(CompanyPhoneModel::class);
 	}
 
 	public function simcard_histories()
 	{
-		return $this->hasMany(SimcardHistory::class);
+		return $this->hasMany(SimcardHistoryModel::class);
 	}
 }

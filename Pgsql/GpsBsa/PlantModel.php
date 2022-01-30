@@ -75,95 +75,95 @@ class PlantModel extends Model
 
 	public function plants_zone()
 	{
-		return $this->belongsTo(PlantsZone::class, 'plants_zones_id');
+		return $this->belongsTo(PlantsZoneModel::class, 'plants_zones_id');
 	}
 
 	public function plants_geofence()
 	{
-		return $this->belongsTo(PlantsGeofence::class, 'plants_geofences_id');
+		return $this->belongsTo(PlantsGeofenceModel::class, 'plants_geofences_id');
 	}
 
 	public function configuration_delivery_mails()
 	{
-		return $this->hasMany(ConfigurationDeliveryMail::class, 'plants_id');
+		return $this->hasMany(ConfigurationDeliveryMailModel::class, 'plants_id');
 	}
 
 	public function jobs()
 	{
-		return $this->belongsToMany(Job::class, 'jobs_x_plants', 'plants_id', 'jobs_id')
+		return $this->belongsToMany(JobModel::class, 'jobs_x_plants', 'plants_id', 'jobs_id')
 					->withPivot('id', 'deleted_at')
 					->withTimestamps();
 	}
 
 	public function logins()
 	{
-		return $this->hasMany(Login::class, 'plants_id');
+		return $this->hasMany(LoginModel::class, 'plants_id');
 	}
 
 	public function mobile_app_sos()
 	{
-		return $this->hasMany(MobileAppSo::class, 'plants_id');
+		return $this->hasMany(MobileAppSoModel::class, 'plants_id');
 	}
 
 	public function plants_features()
 	{
-		return $this->hasMany(PlantsFeature::class, 'plants_id');
+		return $this->hasMany(PlantsFeatureModel::class, 'plants_id');
 	}
 
 	public function users()
 	{
-		return $this->belongsToMany(User::class, 'plants_has_users', 'plants_id', 'users_id')
+		return $this->belongsToMany(UserModel::class, 'plants_has_users', 'plants_id', 'users_id')
 					->withPivot('id', 'view_vehicle', 'view_geofence');
 	}
 
 	public function plants_histories()
 	{
-		return $this->hasMany(PlantsHistory::class, 'plants_id');
+		return $this->hasMany(PlantsHistoryModel::class, 'plants_id');
 	}
 
 	public function sos()
 	{
-		return $this->hasMany(So::class, 'plants_id');
+		return $this->hasMany(SoModel::class, 'plants_id');
 	}
 
 	public function tools_battery_off_histories()
 	{
-		return $this->hasMany(ToolsBatteryOffHistory::class, 'plants_id');
+		return $this->hasMany(ToolsBatteryOffHistoryModel::class, 'plants_id');
 	}
 
 	public function vehicles_rents()
 	{
-		return $this->hasMany(VehiclesRent::class, 'plants_id');
+		return $this->hasMany(VehiclesRentModel::class, 'plants_id');
 	}
 
 	public function vehicles_bulks()
 	{
-		return $this->hasMany(VehiclesBulk::class, 'plants_id');
+		return $this->hasMany(VehiclesBulkModel::class, 'plants_id');
 	}
 
 	public function tickets_movements()
 	{
-		return $this->hasMany(TicketsMovement::class, 'plants_id');
+		return $this->hasMany(TicketsMovementModel::class, 'plants_id');
 	}
 
 	public function coverages()
 	{
-		return $this->belongsToMany(Coverage::class, 'coverages_has_plants', 'plants_id', 'coverages_id')
+		return $this->belongsToMany(CoverageModel::class, 'coverages_has_plants', 'plants_id', 'coverages_id')
 					->withPivot('id');
 	}
 
 	public function mobile_app_logins()
 	{
-		return $this->hasMany(MobileAppLogin::class, 'plants_id');
+		return $this->hasMany(MobileAppLoginModel::class, 'plants_id');
 	}
 
 	public function vehicles()
 	{
-		return $this->hasMany(Vehicle::class, 'plants_id');
+		return $this->hasMany(VehicleModel::class, 'plants_id');
 	}
 
 	public function tickets()
 	{
-		return $this->hasMany(Ticket::class, 'plants_id');
+		return $this->hasMany(TicketModel::class, 'plants_id');
 	}
 }

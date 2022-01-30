@@ -56,6 +56,6 @@ class ServicePricingWorksheetBkModel extends Model
 
 	public function service_pricing_worksheet()
 	{
-		return $this->belongsTo(ServicePricingWorksheet::class, 'pricing_worksheet_id');
+		return $this->belongsTo(ServicePricingWorksheetModel::class, 'pricing_worksheet_id');
 	}
 }

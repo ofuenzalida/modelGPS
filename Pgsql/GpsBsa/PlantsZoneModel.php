@@ -34,6 +34,6 @@ class PlantsZoneModel extends Model
 
 	public function plants()
 	{
-		return $this->hasMany(Plant::class, 'plants_zones_id');
+		return $this->hasMany(PlantModel::class, 'plants_zones_id');
 	}
 }

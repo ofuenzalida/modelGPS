@@ -43,16 +43,16 @@ class ConfigurationDeliveryMailModel extends Model
 
 	public function plant()
 	{
-		return $this->belongsTo(Plant::class, 'plants_id');
+		return $this->belongsTo(PlantModel::class, 'plants_id');
 	}
 
 	public function alert_type_mail()
 	{
-		return $this->belongsTo(AlertTypeMail::class, 'alert_type_mails_id');
+		return $this->belongsTo(AlertTypeMailModel::class, 'alert_type_mails_id');
 	}
 
 	public function report_delivery_mails()
 	{
-		return $this->hasMany(ReportDeliveryMail::class, 'configuration_delivery_mails_id');
+		return $this->hasMany(ReportDeliveryMailModel::class, 'configuration_delivery_mails_id');
 	}
 }

@@ -40,11 +40,11 @@ class PlantsHasUserModel extends Model
 
 	public function plant()
 	{
-		return $this->belongsTo(Plant::class, 'plants_id');
+		return $this->belongsTo(PlantModel::class, 'plants_id');
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class, 'users_id');
+		return $this->belongsTo(UserModel::class, 'users_id');
 	}
 }

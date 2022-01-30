@@ -40,11 +40,11 @@ class TimezoneModel extends Model
 
 	public function devices()
 	{
-		return $this->hasMany(Device::class);
+		return $this->hasMany(DeviceModel::class);
 	}
 
 	public function user_device_pivot()
 	{
-		return $this->hasOne(UserDevicePivot::class);
+		return $this->hasOne(UserDevicePivotModel::class);
 	}
 }

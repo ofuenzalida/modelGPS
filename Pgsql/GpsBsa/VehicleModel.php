@@ -185,56 +185,56 @@ class VehicleModel extends Model
 
 	public function driver()
 	{
-		return $this->belongsTo(Driver::class, 'drivers_id');
+		return $this->belongsTo(DriverModel::class, 'drivers_id');
 	}
 
 	public function plant()
 	{
-		return $this->belongsTo(Plant::class, 'plants_id');
+		return $this->belongsTo(PlantModel::class, 'plants_id');
 	}
 
 	public function vehicles_type()
 	{
-		return $this->belongsTo(VehiclesType::class, 'truck_type_id');
+		return $this->belongsTo(VehiclesTypeModel::class, 'truck_type_id');
 	}
 
 	public function devices()
 	{
-		return $this->hasMany(Device::class, 'vehicles_id');
+		return $this->hasMany(DeviceModel::class, 'vehicles_id');
 	}
 
 	public function logins()
 	{
-		return $this->hasMany(Login::class, 'vehicles_id');
+		return $this->hasMany(LoginModel::class, 'vehicles_id');
 	}
 
 	public function mobile_app_sos()
 	{
-		return $this->hasMany(MobileAppSo::class, 'vehicles_id');
+		return $this->hasMany(MobileAppSoModel::class, 'vehicles_id');
 	}
 
 	public function sos()
 	{
-		return $this->hasMany(So::class, 'vehicles_id');
+		return $this->hasMany(SoModel::class, 'vehicles_id');
 	}
 
 	public function vehicles_histories()
 	{
-		return $this->hasMany(VehiclesHistory::class, 'vehicles_id');
+		return $this->hasMany(VehiclesHistoryModel::class, 'vehicles_id');
 	}
 
 	public function tickets_movements()
 	{
-		return $this->hasMany(TicketsMovement::class, 'vehicles_id');
+		return $this->hasMany(TicketsMovementModel::class, 'vehicles_id');
 	}
 
 	public function mobile_app_logins()
 	{
-		return $this->hasMany(MobileAppLogin::class, 'vehicles_id');
+		return $this->hasMany(MobileAppLoginModel::class, 'vehicles_id');
 	}
 
 	public function tickets()
 	{
-		return $this->hasMany(Ticket::class, 'vehicles_id');
+		return $this->hasMany(TicketModel::class, 'vehicles_id');
 	}
 }

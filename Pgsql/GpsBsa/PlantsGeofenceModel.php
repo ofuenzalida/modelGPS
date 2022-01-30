@@ -66,11 +66,11 @@ class PlantsGeofenceModel extends Model
 
 	public function plants()
 	{
-		return $this->hasMany(Plant::class, 'plants_geofences_id');
+		return $this->hasMany(PlantModel::class, 'plants_geofences_id');
 	}
 
 	public function plants_geofences_alerts()
 	{
-		return $this->hasMany(PlantsGeofencesAlert::class, 'plants_geofences_id');
+		return $this->hasMany(PlantsGeofencesAlertModel::class, 'plants_geofences_id');
 	}
 }

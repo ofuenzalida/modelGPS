@@ -160,95 +160,95 @@ class DeviceModel extends Model
 
 	public function user_driver()
 	{
-		return $this->belongsTo(UserDriver::class, 'current_driver_id');
+		return $this->belongsTo(UserDriverModel::class, 'current_driver_id');
 	}
 
 	public function device_fuel_measurement()
 	{
-		return $this->belongsTo(DeviceFuelMeasurement::class, 'fuel_measurement_id');
+		return $this->belongsTo(DeviceFuelMeasurementModel::class, 'fuel_measurement_id');
 	}
 
 	public function device_icon()
 	{
-		return $this->belongsTo(DeviceIcon::class, 'icon_id');
+		return $this->belongsTo(DeviceIconModel::class, 'icon_id');
 	}
 
 	public function timezone()
 	{
-		return $this->belongsTo(Timezone::class);
+		return $this->belongsTo(TimezoneModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 
 	public function alerts()
 	{
-		return $this->belongsToMany(Alert::class);
+		return $this->belongsToMany(AlertModel::class);
 	}
 
 	public function command_schedules()
 	{
-		return $this->belongsToMany(CommandSchedule::class)
+		return $this->belongsToMany(CommandScheduleModel::class)
 					->withPivot('id')
 					->withTimestamps();
 	}
 
 	public function device_cameras()
 	{
-		return $this->hasMany(DeviceCamera::class);
+		return $this->hasMany(DeviceCameraModel::class);
 	}
 
 	public function device_expenses()
 	{
-		return $this->hasMany(DeviceExpense::class);
+		return $this->hasMany(DeviceExpenseModel::class);
 	}
 
 	public function device_services()
 	{
-		return $this->hasMany(DeviceService::class);
+		return $this->hasMany(DeviceServiceModel::class);
 	}
 
 	public function events()
 	{
-		return $this->hasMany(Event::class);
+		return $this->hasMany(EventModel::class);
 	}
 
 	public function reports()
 	{
-		return $this->belongsToMany(Report::class, 'report_device_pivot');
+		return $this->belongsToMany(ReportModel::class, 'report_device_pivot');
 	}
 
 	public function sent_commands()
 	{
-		return $this->hasMany(SentCommand::class, 'device_imei', 'imei');
+		return $this->hasMany(SentCommandModel::class, 'device_imei', 'imei');
 	}
 
 	public function sharings()
 	{
-		return $this->belongsToMany(Sharing::class, 'sharing_device_pivot')
+		return $this->belongsToMany(SharingModel::class, 'sharing_device_pivot')
 					->withPivot('user_id', 'expiration_date', 'active');
 	}
 
 	public function tasks()
 	{
-		return $this->hasMany(Task::class);
+		return $this->hasMany(TaskModel::class);
 	}
 
 	public function users()
 	{
-		return $this->belongsToMany(User::class, 'user_device_pivot')
+		return $this->belongsToMany(UserModel::class, 'user_device_pivot')
 					->withPivot('group_id', 'current_driver_id', 'active', 'current_geofences', 'current_events', 'timezone_id');
 	}
 
 	public function user_driver_position_pivot()
 	{
-		return $this->hasOne(UserDriverPositionPivot::class);
+		return $this->hasOne(UserDriverPositionPivotModel::class);
 	}
 
 	public function user_drivers()
 	{
-		return $this->hasMany(UserDriver::class);
+		return $this->hasMany(UserDriverModel::class);
 	}
 }

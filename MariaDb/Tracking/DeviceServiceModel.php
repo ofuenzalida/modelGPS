@@ -80,21 +80,21 @@ class DeviceServiceModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 
 	public function checklists()
 	{
-		return $this->hasMany(Checklist::class, 'service_id');
+		return $this->hasMany(ChecklistModel::class, 'service_id');
 	}
 
 	public function checklist_histories()
 	{
-		return $this->hasMany(ChecklistHistory::class, 'service_id');
+		return $this->hasMany(ChecklistHistoryModel::class, 'service_id');
 	}
 }

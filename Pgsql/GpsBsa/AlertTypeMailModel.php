@@ -32,6 +32,6 @@ class AlertTypeMailModel extends Model
 
 	public function configuration_delivery_mails()
 	{
-		return $this->hasMany(ConfigurationDeliveryMail::class, 'alert_type_mails_id');
+		return $this->hasMany(ConfigurationDeliveryMailModel::class, 'alert_type_mails_id');
 	}
 }

@@ -43,14 +43,14 @@ class CoverageModel extends Model
 
 	public function tickets()
 	{
-		return $this->belongsToMany(Ticket::class, 'tickets_has_coverages_has_plants', 'coverages_id', 'tickets_id')
+		return $this->belongsToMany(TicketModel::class, 'tickets_has_coverages_has_plants', 'coverages_id', 'tickets_id')
 					->withPivot('id', 'is_coverage', 'deleted_at')
 					->withTimestamps();
 	}
 
 	public function plants()
 	{
-		return $this->belongsToMany(Plant::class, 'coverages_has_plants', 'coverages_id', 'plants_id')
+		return $this->belongsToMany(PlantModel::class, 'coverages_has_plants', 'coverages_id', 'plants_id')
 					->withPivot('id');
 	}
 }

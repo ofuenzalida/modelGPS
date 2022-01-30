@@ -26,8 +26,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class StateSendFailInPlantModel extends Model
 {
 	use SoftDeletes;
-	protected $connection = 'pgsql_bsa_move_gps_bsa_report';
-	protected $table = 'state_send_fail_in_plant';
+	protected $connection = 'pgsql_bsa_move_gps_bsa';
+	protected $table = 'report.state_send_fail_in_plant';
 
 	protected $casts = [
 		'tickets_id' => 'int',
@@ -47,6 +47,6 @@ class StateSendFailInPlantModel extends Model
 
 	public function vehicle_workshop()
 	{
-		return $this->belongsTo(VehicleWorkshop::class, 'drivers_id');
+		return $this->belongsTo(VehicleWorkshopModel::class, 'drivers_id');
 	}
 }

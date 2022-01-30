@@ -34,11 +34,11 @@ class ReportDevicePivotModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 
 	public function report()
 	{
-		return $this->belongsTo(Report::class);
+		return $this->belongsTo(ReportModel::class);
 	}
 }

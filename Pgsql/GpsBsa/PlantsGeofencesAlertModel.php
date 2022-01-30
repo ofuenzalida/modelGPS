@@ -60,11 +60,11 @@ class PlantsGeofencesAlertModel extends Model
 
 	public function plants_geofence()
 	{
-		return $this->belongsTo(PlantsGeofence::class, 'plants_geofences_id');
+		return $this->belongsTo(PlantsGeofenceModel::class, 'plants_geofences_id');
 	}
 
 	public function alerts_type()
 	{
-		return $this->belongsTo(AlertsType::class);
+		return $this->belongsTo(AlertsTypeModel::class);
 	}
 }

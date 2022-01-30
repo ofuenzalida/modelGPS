@@ -49,6 +49,6 @@ class ServicePricingQuotationModel extends Model
 
 	public function service_pricing_quotation_bks()
 	{
-		return $this->hasMany(ServicePricingQuotationBk::class, 'pricing_quotation_id');
+		return $this->hasMany(ServicePricingQuotationBkModel::class, 'pricing_quotation_id');
 	}
 }

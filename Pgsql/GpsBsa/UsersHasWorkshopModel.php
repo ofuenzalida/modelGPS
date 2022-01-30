@@ -34,11 +34,11 @@ class UsersHasWorkshopModel extends Model
 
 	public function user()
 	{
-		return $this->belongsTo(User::class, 'users_id');
+		return $this->belongsTo(UserModel::class, 'users_id');
 	}
 
 	public function workshop()
 	{
-		return $this->belongsTo(Workshop::class, 'workshops_id');
+		return $this->belongsTo(WorkshopModel::class, 'workshops_id');
 	}
 }

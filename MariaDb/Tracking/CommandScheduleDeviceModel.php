@@ -36,11 +36,11 @@ class CommandScheduleDeviceModel extends Model
 
 	public function command_schedule()
 	{
-		return $this->belongsTo(CommandSchedule::class);
+		return $this->belongsTo(CommandScheduleModel::class);
 	}
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 }

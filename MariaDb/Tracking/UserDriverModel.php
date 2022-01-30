@@ -53,31 +53,31 @@ class UserDriverModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 
 	public function alert_driver_pivot()
 	{
-		return $this->hasOne(AlertDriverPivot::class, 'driver_id');
+		return $this->hasOne(AlertDriverPivotModel::class, 'driver_id');
 	}
 
 	public function devices()
 	{
-		return $this->hasMany(Device::class, 'current_driver_id');
+		return $this->hasMany(DeviceModel::class, 'current_driver_id');
 	}
 
 	public function user_device_pivot()
 	{
-		return $this->hasOne(UserDevicePivot::class, 'current_driver_id');
+		return $this->hasOne(UserDevicePivotModel::class, 'current_driver_id');
 	}
 
 	public function user_driver_position_pivot()
 	{
-		return $this->hasOne(UserDriverPositionPivot::class, 'driver_id');
+		return $this->hasOne(UserDriverPositionPivotModel::class, 'driver_id');
 	}
 }

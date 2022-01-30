@@ -59,16 +59,16 @@ class DevicesAlertModel extends Model
 
 	public function alerts_type()
 	{
-		return $this->belongsTo(AlertsType::class);
+		return $this->belongsTo(AlertsTypeModel::class);
 	}
 
 	public function alerts_geofences()
 	{
-		return $this->hasMany(AlertsGeofence::class, 'alerts_id');
+		return $this->hasMany(AlertsGeofenceModel::class, 'alerts_id');
 	}
 
 	public function devices_has_alerts()
 	{
-		return $this->hasMany(DevicesHasAlert::class, 'alerts_id');
+		return $this->hasMany(DevicesHasAlertModel::class, 'alerts_id');
 	}
 }

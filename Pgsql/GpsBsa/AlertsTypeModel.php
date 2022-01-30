@@ -36,16 +36,16 @@ class AlertsTypeModel extends Model
 
 	public function plants_geofences_alerts()
 	{
-		return $this->hasMany(PlantsGeofencesAlert::class);
+		return $this->hasMany(PlantsGeofencesAlertModel::class);
 	}
 
 	public function devices_alerts()
 	{
-		return $this->hasMany(DevicesAlert::class);
+		return $this->hasMany(DevicesAlertModel::class);
 	}
 
 	public function workshops_alerts()
 	{
-		return $this->hasMany(WorkshopsAlert::class);
+		return $this->hasMany(WorkshopsAlertModel::class);
 	}
 }

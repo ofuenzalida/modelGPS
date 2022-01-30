@@ -53,26 +53,26 @@ class ChecklistModel extends Model
 
 	public function device_service()
 	{
-		return $this->belongsTo(DeviceService::class, 'service_id');
+		return $this->belongsTo(DeviceServiceModel::class, 'service_id');
 	}
 
 	public function checklist_template()
 	{
-		return $this->belongsTo(ChecklistTemplate::class, 'template_id');
+		return $this->belongsTo(ChecklistTemplateModel::class, 'template_id');
 	}
 
 	public function checklist_histories()
 	{
-		return $this->hasMany(ChecklistHistory::class);
+		return $this->hasMany(ChecklistHistoryModel::class);
 	}
 
 	public function checklist_rows()
 	{
-		return $this->hasMany(ChecklistRow::class);
+		return $this->hasMany(ChecklistRowModel::class);
 	}
 
 	public function checklist_row_history()
 	{
-		return $this->hasOne(ChecklistRowHistory::class);
+		return $this->hasOne(ChecklistRowHistoryModel::class);
 	}
 }

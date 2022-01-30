@@ -65,36 +65,36 @@ class GeofenceModel extends Model
 
 	public function geofence_group()
 	{
-		return $this->belongsTo(GeofenceGroup::class, 'group_id');
+		return $this->belongsTo(GeofenceGroupModel::class, 'group_id');
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 
 	public function alerts()
 	{
-		return $this->belongsToMany(Alert::class);
+		return $this->belongsToMany(AlertModel::class);
 	}
 
 	public function alert_zone()
 	{
-		return $this->hasOne(AlertZone::class);
+		return $this->hasOne(AlertZoneModel::class);
 	}
 
 	public function events()
 	{
-		return $this->hasMany(Event::class);
+		return $this->hasMany(EventModel::class);
 	}
 
 	public function position_geofences()
 	{
-		return $this->hasMany(PositionGeofence::class);
+		return $this->hasMany(PositionGeofenceModel::class);
 	}
 
 	public function reports()
 	{
-		return $this->belongsToMany(Report::class, 'report_geofence_pivot');
+		return $this->belongsToMany(ReportModel::class, 'report_geofence_pivot');
 	}
 }

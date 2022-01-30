@@ -41,11 +41,11 @@ class UserDriverPositionPivotModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 
 	public function user_driver()
 	{
-		return $this->belongsTo(UserDriver::class, 'driver_id');
+		return $this->belongsTo(UserDriverModel::class, 'driver_id');
 	}
 }

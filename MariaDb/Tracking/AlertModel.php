@@ -53,41 +53,41 @@ class AlertModel extends Model
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 
 	public function devices()
 	{
-		return $this->belongsToMany(Device::class);
+		return $this->belongsToMany(DeviceModel::class);
 	}
 
 	public function alert_driver_pivot()
 	{
-		return $this->hasOne(AlertDriverPivot::class);
+		return $this->hasOne(AlertDriverPivotModel::class);
 	}
 
 	public function alert_event_pivot()
 	{
-		return $this->hasOne(AlertEventPivot::class);
+		return $this->hasOne(AlertEventPivotModel::class);
 	}
 
 	public function alert_fuel_consumptions()
 	{
-		return $this->hasMany(AlertFuelConsumption::class);
+		return $this->hasMany(AlertFuelConsumptionModel::class);
 	}
 
 	public function geofences()
 	{
-		return $this->belongsToMany(Geofence::class);
+		return $this->belongsToMany(GeofenceModel::class);
 	}
 
 	public function alert_zone()
 	{
-		return $this->hasOne(AlertZone::class);
+		return $this->hasOne(AlertZoneModel::class);
 	}
 
 	public function events()
 	{
-		return $this->hasMany(Event::class);
+		return $this->hasMany(EventModel::class);
 	}
 }

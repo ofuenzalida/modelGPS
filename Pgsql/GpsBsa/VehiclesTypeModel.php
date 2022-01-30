@@ -36,16 +36,16 @@ class VehiclesTypeModel extends Model
 
 	public function vehicles_rents()
 	{
-		return $this->hasMany(VehiclesRent::class, 'vehicles_types_id');
+		return $this->hasMany(VehiclesRentModel::class, 'vehicles_types_id');
 	}
 
 	public function vehicles_bulks()
 	{
-		return $this->hasMany(VehiclesBulk::class, 'vehicles_types_id');
+		return $this->hasMany(VehiclesBulkModel::class, 'vehicles_types_id');
 	}
 
 	public function vehicles()
 	{
-		return $this->hasMany(Vehicle::class, 'truck_type_id');
+		return $this->hasMany(VehicleModel::class, 'truck_type_id');
 	}
 }

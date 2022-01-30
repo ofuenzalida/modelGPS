@@ -58,6 +58,6 @@ class SimcardHistoryModel extends Model
 
 	public function simcard()
 	{
-		return $this->belongsTo(Simcard::class);
+		return $this->belongsTo(SimcardModel::class);
 	}
 }

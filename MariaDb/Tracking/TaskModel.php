@@ -81,16 +81,16 @@ class TaskModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 
 	public function task_statuses()
 	{
-		return $this->hasMany(TaskStatus::class);
+		return $this->hasMany(TaskStatusModel::class);
 	}
 }

@@ -35,16 +35,16 @@ class ChecklistTemplateModel extends Model
 
 	public function checklists()
 	{
-		return $this->hasMany(Checklist::class, 'template_id');
+		return $this->hasMany(ChecklistModel::class, 'template_id');
 	}
 
 	public function checklist_histories()
 	{
-		return $this->hasMany(ChecklistHistory::class, 'template_id');
+		return $this->hasMany(ChecklistHistoryModel::class, 'template_id');
 	}
 
 	public function checklist_template_rows()
 	{
-		return $this->hasMany(ChecklistTemplateRow::class, 'template_id');
+		return $this->hasMany(ChecklistTemplateRowModel::class, 'template_id');
 	}
 }

@@ -45,11 +45,11 @@ class UserMapIconModel extends Model
 
 	public function map_icon()
 	{
-		return $this->belongsTo(MapIcon::class);
+		return $this->belongsTo(MapIconModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 }

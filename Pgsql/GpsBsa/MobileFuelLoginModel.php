@@ -47,6 +47,6 @@ class MobileFuelLoginModel extends Model
 
 	public function mobile_fuel_guard()
 	{
-		return $this->belongsTo(MobileFuelGuard::class, 'guards_id');
+		return $this->belongsTo(MobileFuelGuardModel::class, 'guards_id');
 	}
 }

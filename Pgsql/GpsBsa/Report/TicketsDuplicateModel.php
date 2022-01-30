@@ -96,8 +96,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class TicketsDuplicateModel extends Model
 {
 	use SoftDeletes;
-	protected $connection = 'pgsql_bsa_move_gps_bsa_report';
-	protected $table = 'tickets_duplicates';
+	protected $connection = 'pgsql_bsa_move_gps_bsa';
+	protected $table = 'report.tickets_duplicates';
 
 	protected $casts = [
 		'tickets_id' => 'int',
@@ -217,6 +217,6 @@ class TicketsDuplicateModel extends Model
 
 	public function vehicle_workshop()
 	{
-		return $this->belongsTo(VehicleWorkshop::class, 'tickets_id');
+		return $this->belongsTo(VehicleWorkshopModel::class, 'tickets_id');
 	}
 }

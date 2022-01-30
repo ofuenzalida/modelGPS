@@ -57,6 +57,6 @@ class ServicePricingWorksheetModel extends Model
 
 	public function service_pricing_worksheet_bks()
 	{
-		return $this->hasMany(ServicePricingWorksheetBk::class, 'pricing_worksheet_id');
+		return $this->hasMany(ServicePricingWorksheetBkModel::class, 'pricing_worksheet_id');
 	}
 }

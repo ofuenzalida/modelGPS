@@ -40,6 +40,6 @@ class DevicesIconModel extends Model
 
 	public function devices()
 	{
-		return $this->hasMany(Device::class, 'devices_icons_id');
+		return $this->hasMany(DeviceModel::class, 'devices_icons_id');
 	}
 }

@@ -34,11 +34,11 @@ class AlertGeofenceModel extends Model
 
 	public function alert()
 	{
-		return $this->belongsTo(Alert::class);
+		return $this->belongsTo(AlertModel::class);
 	}
 
 	public function geofence()
 	{
-		return $this->belongsTo(Geofence::class);
+		return $this->belongsTo(GeofenceModel::class);
 	}
 }

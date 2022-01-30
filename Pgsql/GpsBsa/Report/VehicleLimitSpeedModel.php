@@ -39,8 +39,8 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class VehicleLimitSpeedModel extends Model
 {
 	use SoftDeletes;
-	protected $connection = 'pgsql_bsa_move_gps_bsa_report';
-	protected $table = 'vehicle_limit_speed';
+	protected $connection = 'pgsql_bsa_move_gps_bsa';
+	protected $table = 'report.vehicle_limit_speed';
 
 	protected $casts = [
 		'tickets_id' => 'int',
@@ -87,6 +87,6 @@ class VehicleLimitSpeedModel extends Model
 
 	public function vehicle_workshop()
 	{
-		return $this->belongsTo(VehicleWorkshop::class, 'drivers_id');
+		return $this->belongsTo(VehicleWorkshopModel::class, 'drivers_id');
 	}
 }

@@ -48,6 +48,6 @@ class PlantsFeatureModel extends Model
 
 	public function plant()
 	{
-		return $this->belongsTo(Plant::class, 'plants_id');
+		return $this->belongsTo(PlantModel::class, 'plants_id');
 	}
 }

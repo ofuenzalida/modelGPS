@@ -1,52 +1,52 @@
 <?php
 
-namespace App\Models\Bsa\Pgsql\GpsBsa;
+    namespace App\Models\Bsa\Pgsql\GpsBsa;
 
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
 
-/**
- * Class AuditModel
- * 
- * @property int $id
- * @property string|null $user_type
- * @property int|null $user_id
- * @property string $event
- * @property string $auditable_type
- * @property int $auditable_id
- * @property string|null $old_values
- * @property string|null $new_values
- * @property string|null $url
- * @property inet|null $ip_address
- * @property string|null $user_agent
- * @property string|null $tags
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- *
- * @package App\Models\Bsa\Pgsql\GpsBsa
- */
-class AuditModel extends Model
-{
-	protected $connection = 'pgsql_bsa_move_gps_bsa';
-	protected $table = 'audits';
+    /**
+     * Class AuditModel
+     *
+     * @property int         $id
+     * @property string|null $user_type
+     * @property int|null    $user_id
+     * @property string      $event
+     * @property string      $auditable_type
+     * @property int         $auditable_id
+     * @property string|null $old_values
+     * @property string|null $new_values
+     * @property string|null $url
+     * @property inet|null   $ip_address
+     * @property string|null $user_agent
+     * @property string|null $tags
+     * @property Carbon|null $created_at
+     * @property Carbon|null $updated_at
+     *
+     * @package App\Models\Bsa\Pgsql\GpsBsa
+     */
+    class AuditModel extends Model
+    {
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'audits';
 
-	protected $casts = [
-		'user_id' => 'int',
-		'auditable_id' => 'int',
-		'ip_address' => 'inet'
-	];
+        protected $casts = [
+            'user_id'      => 'int',
+            'auditable_id' => 'int',
+            'ip_address'   => 'inet',
+        ];
 
-	protected $fillable = [
-		'user_type',
-		'user_id',
-		'event',
-		'auditable_type',
-		'auditable_id',
-		'old_values',
-		'new_values',
-		'url',
-		'ip_address',
-		'user_agent',
-		'tags'
-	];
-}
+        protected $fillable = [
+            'user_type',
+            'user_id',
+            'event',
+            'auditable_type',
+            'auditable_id',
+            'old_values',
+            'new_values',
+            'url',
+            'ip_address',
+            'user_agent',
+            'tags',
+        ];
+    }

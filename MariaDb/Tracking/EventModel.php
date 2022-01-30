@@ -82,21 +82,21 @@ class EventModel extends Model
 
 	public function alert()
 	{
-		return $this->belongsTo(Alert::class);
+		return $this->belongsTo(AlertModel::class);
 	}
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class);
+		return $this->belongsTo(DeviceModel::class);
 	}
 
 	public function geofence()
 	{
-		return $this->belongsTo(Geofence::class);
+		return $this->belongsTo(GeofenceModel::class);
 	}
 
 	public function user()
 	{
-		return $this->belongsTo(User::class);
+		return $this->belongsTo(UserModel::class);
 	}
 }

@@ -49,16 +49,16 @@ class MobileAppSoModel extends Model
 
 	public function vehicle()
 	{
-		return $this->belongsTo(Vehicle::class, 'vehicles_id');
+		return $this->belongsTo(VehicleModel::class, 'vehicles_id');
 	}
 
 	public function plant()
 	{
-		return $this->belongsTo(Plant::class, 'plants_id');
+		return $this->belongsTo(PlantModel::class, 'plants_id');
 	}
 
 	public function driver()
 	{
-		return $this->belongsTo(Driver::class, 'drivers_id');
+		return $this->belongsTo(DriverModel::class, 'drivers_id');
 	}
 }

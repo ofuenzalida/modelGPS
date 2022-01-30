@@ -95,6 +95,6 @@ class VehiclesHistoryModel extends Model
 
 	public function vehicle()
 	{
-		return $this->belongsTo(Vehicle::class, 'vehicles_id');
+		return $this->belongsTo(VehicleModel::class, 'vehicles_id');
 	}
 }

@@ -68,26 +68,26 @@ class DeviceModel extends Model
 
 	public function devices_icon()
 	{
-		return $this->belongsTo(DevicesIcon::class, 'devices_icons_id');
+		return $this->belongsTo(DevicesIconModel::class, 'devices_icons_id');
 	}
 
 	public function vehicle()
 	{
-		return $this->belongsTo(Vehicle::class, 'vehicles_id');
+		return $this->belongsTo(VehicleModel::class, 'vehicles_id');
 	}
 
 	public function devices_has_alerts()
 	{
-		return $this->hasMany(DevicesHasAlert::class, 'devices_id');
+		return $this->hasMany(DevicesHasAlertModel::class, 'devices_id');
 	}
 
 	public function devices_histories()
 	{
-		return $this->hasMany(DevicesHistory::class, 'devices_id');
+		return $this->hasMany(DevicesHistoryModel::class, 'devices_id');
 	}
 
 	public function simcards()
 	{
-		return $this->hasMany(Simcard::class, 'devices_id');
+		return $this->hasMany(SimcardModel::class, 'devices_id');
 	}
 }

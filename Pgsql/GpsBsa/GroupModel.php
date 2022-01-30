@@ -34,7 +34,7 @@ class GroupModel extends Model
 
 	public function users()
 	{
-		return $this->belongsToMany(User::class, 'groups_has_users', 'groups_id', 'users_id')
+		return $this->belongsToMany(UserModel::class, 'groups_has_users', 'groups_id', 'users_id')
 					->withPivot('id');
 	}
 }

@@ -34,11 +34,11 @@ class DevicesHasAlertModel extends Model
 
 	public function device()
 	{
-		return $this->belongsTo(Device::class, 'devices_id');
+		return $this->belongsTo(DeviceModel::class, 'devices_id');
 	}
 
 	public function devices_alert()
 	{
-		return $this->belongsTo(DevicesAlert::class, 'alerts_id');
+		return $this->belongsTo(DevicesAlertModel::class, 'alerts_id');
 	}
 }

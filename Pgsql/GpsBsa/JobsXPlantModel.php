@@ -39,11 +39,11 @@ class JobsXPlantModel extends Model
 
 	public function plant()
 	{
-		return $this->belongsTo(Plant::class, 'plants_id');
+		return $this->belongsTo(PlantModel::class, 'plants_id');
 	}
 
 	public function job()
 	{
-		return $this->belongsTo(Job::class, 'jobs_id');
+		return $this->belongsTo(JobModel::class, 'jobs_id');
 	}
 }

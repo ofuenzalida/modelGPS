@@ -60,6 +60,6 @@ class TicketsXGeofenceModel extends Model
 
 	public function ticket()
 	{
-		return $this->belongsTo(Ticket::class);
+		return $this->belongsTo(TicketModel::class);
 	}
 }

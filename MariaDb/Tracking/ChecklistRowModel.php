@@ -49,16 +49,16 @@ class ChecklistRowModel extends Model
 
 	public function checklist()
 	{
-		return $this->belongsTo(Checklist::class);
+		return $this->belongsTo(ChecklistModel::class);
 	}
 
 	public function checklist_template_row()
 	{
-		return $this->belongsTo(ChecklistTemplateRow::class, 'template_row_id');
+		return $this->belongsTo(ChecklistTemplateRowModel::class, 'template_row_id');
 	}
 
 	public function checklist_row_history()
 	{
-		return $this->hasOne(ChecklistRowHistory::class);
+		return $this->hasOne(ChecklistRowHistoryModel::class);
 	}
 }

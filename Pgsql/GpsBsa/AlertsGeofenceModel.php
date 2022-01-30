@@ -46,6 +46,6 @@ class AlertsGeofenceModel extends Model
 
 	public function devices_alert()
 	{
-		return $this->belongsTo(DevicesAlert::class, 'alerts_id');
+		return $this->belongsTo(DevicesAlertModel::class, 'alerts_id');
 	}
 }

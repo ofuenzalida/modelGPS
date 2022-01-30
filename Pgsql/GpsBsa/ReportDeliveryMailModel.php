@@ -38,6 +38,6 @@ class ReportDeliveryMailModel extends Model
 
 	public function configuration_delivery_mail()
 	{
-		return $this->belongsTo(ConfigurationDeliveryMail::class, 'configuration_delivery_mails_id');
+		return $this->belongsTo(ConfigurationDeliveryMailModel::class, 'configuration_delivery_mails_id');
 	}
 }

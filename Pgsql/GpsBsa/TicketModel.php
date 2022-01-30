@@ -312,33 +312,33 @@ class TicketModel extends Model
 
 	public function plant()
 	{
-		return $this->belongsTo(Plant::class, 'plants_id');
+		return $this->belongsTo(PlantModel::class, 'plants_id');
 	}
 
 	public function vehicle()
 	{
-		return $this->belongsTo(Vehicle::class, 'vehicles_id');
+		return $this->belongsTo(VehicleModel::class, 'vehicles_id');
 	}
 
 	public function coverages()
 	{
-		return $this->belongsToMany(Coverage::class, 'tickets_has_coverages_has_plants', 'tickets_id', 'coverages_id')
+		return $this->belongsToMany(CoverageModel::class, 'tickets_has_coverages_has_plants', 'tickets_id', 'coverages_id')
 					->withPivot('id', 'is_coverage', 'deleted_at')
 					->withTimestamps();
 	}
 
 	public function tickets_statuses()
 	{
-		return $this->hasMany(TicketsStatus::class, 'tickets_id');
+		return $this->hasMany(TicketsStatusModel::class, 'tickets_id');
 	}
 
 	public function tickets_x_geofences()
 	{
-		return $this->hasMany(TicketsXGeofence::class);
+		return $this->hasMany(TicketsXGeofenceModel::class);
 	}
 
 	public function tickets_movements()
 	{
-		return $this->hasMany(TicketsMovement::class, 'tickets_id');
+		return $this->hasMany(TicketsMovementModel::class, 'tickets_id');
 	}
 }

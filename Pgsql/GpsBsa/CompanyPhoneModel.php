@@ -34,6 +34,6 @@ class CompanyPhoneModel extends Model
 
 	public function simcards()
 	{
-		return $this->hasMany(Simcard::class);
+		return $this->hasMany(SimcardModel::class);
 	}
 }
