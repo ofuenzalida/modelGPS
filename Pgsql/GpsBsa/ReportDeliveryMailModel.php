@@ -1,43 +1,44 @@
 <?php
 
-namespace App\Models\Bsa\Pgsql\GpsBsa;
+    namespace App\Models\Bsa\Pgsql\GpsBsa;
 
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\SoftDeletes;
 
-/**
- * Class ReportDeliveryMailModel
- * 
- * @property int $id
- * @property int|null $configuration_delivery_mails_id
- * @property bool $send
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property string|null $deleted_at
- * 
- * @property ConfigurationDeliveryMail|null $configuration_delivery_mail
- *
- * @package App\Models\Bsa\Pgsql\GpsBsa
- */
-class ReportDeliveryMailModel extends Model
-{
-	use SoftDeletes;
-	protected $connection = 'pgsql_bsa_move_gps_bsa';
-	protected $table = 'report_delivery_mails';
+    /**
+     * Class ReportDeliveryMailModel
+     *
+     * @property int                            $id
+     * @property int|null                       $configuration_delivery_mails_id
+     * @property bool                           $send
+     * @property Carbon|null                    $created_at
+     * @property Carbon|null                    $updated_at
+     * @property string|null                    $deleted_at
+     *
+     * @property ConfigurationDeliveryMail|null $configuration_delivery_mail
+     *
+     * @package App\Models\Bsa\Pgsql\GpsBsa
+     */
+    class ReportDeliveryMailModel extends Model
+    {
+        use SoftDeletes;
 
-	protected $casts = [
-		'configuration_delivery_mails_id' => 'int',
-		'send' => 'bool'
-	];
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'report_delivery_mails';
 
-	protected $fillable = [
-		'configuration_delivery_mails_id',
-		'send'
-	];
+        protected $casts = [
+            'configuration_delivery_mails_id' => 'int',
+            'send'                            => 'bool',
+        ];
 
-	public function configuration_delivery_mail()
-	{
-		return $this->belongsTo(ConfigurationDeliveryMailModel::class, 'configuration_delivery_mails_id');
-	}
-}
+        protected $fillable = [
+            'configuration_delivery_mails_id',
+            'send',
+        ];
+
+        public function configuration_delivery_mail()
+        {
+            return $this->belongsTo(ConfigurationDeliveryMailModel::class, 'configuration_delivery_mails_id');
+        }
+    }

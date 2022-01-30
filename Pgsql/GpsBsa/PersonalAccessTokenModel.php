@@ -1,48 +1,48 @@
 <?php
 
-namespace App\Models\Bsa\Pgsql\GpsBsa;
+    namespace App\Models\Bsa\Pgsql\GpsBsa;
 
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
 
-/**
- * Class PersonalAccessTokenModel
- * 
- * @property int $id
- * @property string $tokenable_type
- * @property int $tokenable_id
- * @property string $name
- * @property string $token
- * @property string|null $abilities
- * @property Carbon|null $last_used_at
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- *
- * @package App\Models\Bsa\Pgsql\GpsBsa
- */
-class PersonalAccessTokenModel extends Model
-{
-	protected $connection = 'pgsql_bsa_move_gps_bsa';
-	protected $table = 'personal_access_tokens';
+    /**
+     * Class PersonalAccessTokenModel
+     *
+     * @property int         $id
+     * @property string      $tokenable_type
+     * @property int         $tokenable_id
+     * @property string      $name
+     * @property string      $token
+     * @property string|null $abilities
+     * @property Carbon|null $last_used_at
+     * @property Carbon|null $created_at
+     * @property Carbon|null $updated_at
+     *
+     * @package App\Models\Bsa\Pgsql\GpsBsa
+     */
+    class PersonalAccessTokenModel extends Model
+    {
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'personal_access_tokens';
 
-	protected $casts = [
-		'tokenable_id' => 'int'
-	];
+        protected $casts = [
+            'tokenable_id' => 'int',
+        ];
 
-	protected $dates = [
-		'last_used_at'
-	];
+        protected $dates = [
+            'last_used_at',
+        ];
 
-	protected $hidden = [
-		'token'
-	];
+        protected $hidden = [
+            'token',
+        ];
 
-	protected $fillable = [
-		'tokenable_type',
-		'tokenable_id',
-		'name',
-		'token',
-		'abilities',
-		'last_used_at'
-	];
-}
+        protected $fillable = [
+            'tokenable_type',
+            'tokenable_id',
+            'name',
+            'token',
+            'abilities',
+            'last_used_at',
+        ];
+    }

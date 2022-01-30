@@ -1,56 +1,57 @@
 <?php
 
-namespace App\Models\Bsa\Pgsql\GpsBsa;
+    namespace App\Models\Bsa\Pgsql\GpsBsa;
 
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\SoftDeletes;
 
-/**
- * Class MobileFuelPumpModel
- * 
- * @property int $id
- * @property string $pump_number
- * @property float $pump_lts
- * @property string $vehicle_odo
- * @property string $vehicle_hor
- * @property string $guide_number
- * @property string $other_vehicles
- * @property int $vehicles_id
- * @property int $guards_id
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property string|null $deleted_at
- * 
- * @property MobileFuelGuard $mobile_fuel_guard
- *
- * @package App\Models\Bsa\Pgsql\GpsBsa
- */
-class MobileFuelPumpModel extends Model
-{
-	use SoftDeletes;
-	protected $connection = 'pgsql_bsa_move_gps_bsa';
-	protected $table = 'mobile_fuel_pump';
+    /**
+     * Class MobileFuelPumpModel
+     *
+     * @property int             $id
+     * @property string          $pump_number
+     * @property float           $pump_lts
+     * @property string          $vehicle_odo
+     * @property string          $vehicle_hor
+     * @property string          $guide_number
+     * @property string          $other_vehicles
+     * @property int             $vehicles_id
+     * @property int             $guards_id
+     * @property Carbon|null     $created_at
+     * @property Carbon|null     $updated_at
+     * @property string|null     $deleted_at
+     *
+     * @property MobileFuelGuard $mobile_fuel_guard
+     *
+     * @package App\Models\Bsa\Pgsql\GpsBsa
+     */
+    class MobileFuelPumpModel extends Model
+    {
+        use SoftDeletes;
 
-	protected $casts = [
-		'pump_lts' => 'float',
-		'vehicles_id' => 'int',
-		'guards_id' => 'int'
-	];
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'mobile_fuel_pump';
 
-	protected $fillable = [
-		'pump_number',
-		'pump_lts',
-		'vehicle_odo',
-		'vehicle_hor',
-		'guide_number',
-		'other_vehicles',
-		'vehicles_id',
-		'guards_id'
-	];
+        protected $casts = [
+            'pump_lts'    => 'float',
+            'vehicles_id' => 'int',
+            'guards_id'   => 'int',
+        ];
 
-	public function mobile_fuel_guard()
-	{
-		return $this->belongsTo(MobileFuelGuardModel::class, 'guards_id');
-	}
-}
+        protected $fillable = [
+            'pump_number',
+            'pump_lts',
+            'vehicle_odo',
+            'vehicle_hor',
+            'guide_number',
+            'other_vehicles',
+            'vehicles_id',
+            'guards_id',
+        ];
+
+        public function mobile_fuel_guard()
+        {
+            return $this->belongsTo(MobileFuelGuardModel::class, 'guards_id');
+        }
+    }

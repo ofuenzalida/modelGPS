@@ -1,35 +1,36 @@
 <?php
 
-namespace App\Models\Bsa\Pgsql\GpsBsa\MobileMove;
+    namespace App\Models\Bsa\Pgsql\GpsBsa\MobileMove;
 
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\SoftDeletes;
 
-/**
- * Class DailyKeyModel
- * 
- * @property int $id
- * @property Carbon|null $day
- * @property string|null $key
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
- * @property string|null $deleted_at
- *
- * @package App\Models\Bsa\Pgsql\GpsBsa\MobileMove
- */
-class DailyKeyModel extends Model
-{
-	use SoftDeletes;
-	protected $connection = 'pgsql_bsa_move_gps_bsa';
-	protected $table = 'mobile_move.daily_keys';
+    /**
+     * Class DailyKeyModel
+     *
+     * @property int         $id
+     * @property Carbon|null $day
+     * @property string|null $key
+     * @property Carbon|null $created_at
+     * @property Carbon|null $updated_at
+     * @property string|null $deleted_at
+     *
+     * @package App\Models\Bsa\Pgsql\GpsBsa\MobileMove
+     */
+    class DailyKeyModel extends Model
+    {
+        use SoftDeletes;
 
-	protected $dates = [
-		'day'
-	];
+        protected $connection = 'pgsql_bsa_move_gps_bsa';
+        protected $table      = 'mobile_move.daily_keys';
 
-	protected $fillable = [
-		'day',
-		'key'
-	];
-}
+        protected $dates = [
+            'day',
+        ];
+
+        protected $fillable = [
+            'day',
+            'key',
+        ];
+    }

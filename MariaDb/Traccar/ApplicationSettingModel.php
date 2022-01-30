@@ -1,30 +1,30 @@
 <?php
 
-namespace App\Models\Bsa\MariaDb\Traccar;
+    namespace App\Models\Bsa\MariaDb\Traccar;
 
-use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\Model;
 
-/**
- * Class ApplicationSettingModel
- * 
- * @property int $id
- * @property bool $registrationEnabled
- *
- * @package App\Models\Bsa\MariaDb\Traccar
- */
-class ApplicationSettingModel extends Model
-{
-	protected $connection = 'mysql_bsa_traccar';
-	protected $table = 'application_settings';
-	public $incrementing = false;
-	public $timestamps = false;
+    /**
+     * Class ApplicationSettingModel
+     *
+     * @property int  $id
+     * @property bool $registrationEnabled
+     *
+     * @package App\Models\Bsa\MariaDb\Traccar
+     */
+    class ApplicationSettingModel extends Model
+    {
+        protected $connection   = 'mysql_bsa_traccar';
+        protected $table        = 'application_settings';
+        public    $incrementing = FALSE;
+        public    $timestamps   = FALSE;
 
-	protected $casts = [
-		'id' => 'int',
-		'registrationEnabled' => 'bool'
-	];
+        protected $casts = [
+            'id'                  => 'int',
+            'registrationEnabled' => 'bool',
+        ];
 
-	protected $fillable = [
-		'registrationEnabled'
-	];
-}
+        protected $fillable = [
+            'registrationEnabled',
+        ];
+    }

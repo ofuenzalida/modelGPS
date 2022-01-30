@@ -1,32 +1,32 @@
 <?php
 
-namespace App\Models\Bsa\MariaDb\Tracking;
+    namespace App\Models\Bsa\MariaDb\Tracking;
 
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Model;
+    use Carbon\Carbon;
+    use Illuminate\Database\Eloquent\Model;
 
-/**
- * Class PasswordReminderModel
- * 
- * @property string $email
- * @property string $token
- * @property Carbon $created_at
- *
- * @package App\Models\Bsa\MariaDb\Tracking
- */
-class PasswordReminderModel extends Model
-{
-	protected $connection = 'mysql_bsa_tracking';
-	protected $table = 'password_reminders';
-	public $incrementing = false;
-	public $timestamps = false;
+    /**
+     * Class PasswordReminderModel
+     *
+     * @property string $email
+     * @property string $token
+     * @property Carbon $created_at
+     *
+     * @package App\Models\Bsa\MariaDb\Tracking
+     */
+    class PasswordReminderModel extends Model
+    {
+        protected $connection   = 'mysql_bsa_tracking';
+        protected $table        = 'password_reminders';
+        public    $incrementing = FALSE;
+        public    $timestamps   = FALSE;
 
-	protected $hidden = [
-		'token'
-	];
+        protected $hidden = [
+            'token',
+        ];
 
-	protected $fillable = [
-		'email',
-		'token'
-	];
-}
+        protected $fillable = [
+            'email',
+            'token',
+        ];
+    }

@@ -1,24 +1,24 @@
 <?php
 
-namespace App\Models\Bsa\MariaDb\Traccar;
+    namespace App\Models\Bsa\MariaDb\Traccar;
 
-use Illuminate\Database\Eloquent\Model;
+    use Illuminate\Database\Eloquent\Model;
 
-/**
- * Class DevicesFakeModel
- * 
- * @property string $uniqueId
- *
- * @package App\Models\Bsa\MariaDb\Traccar
- */
-class DevicesFakeModel extends Model
-{
-	protected $connection = 'mysql_bsa_traccar';
-	protected $table = 'devices_fake';
-	public $incrementing = false;
-	public $timestamps = false;
+    /**
+     * Class DevicesFakeModel
+     *
+     * @property string $uniqueId
+     *
+     * @package App\Models\Bsa\MariaDb\Traccar
+     */
+    class DevicesFakeModel extends Model
+    {
+        protected $connection   = 'mysql_bsa_traccar';
+        protected $table        = 'devices_fake';
+        public    $incrementing = FALSE;
+        public    $timestamps   = FALSE;
 
-	protected $fillable = [
-		'uniqueId'
-	];
-}
+        protected $fillable = [
+            'uniqueId',
+        ];
+    }
