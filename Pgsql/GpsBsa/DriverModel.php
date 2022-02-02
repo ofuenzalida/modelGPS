@@ -47,8 +47,9 @@
         protected $table      = 'drivers';
 
         protected $casts = [
-            'blocked'      => 'int',
-            'mobil_number' => 'int',
+            'blocked'          => 'int',
+            'mobil_number'     => 'int',
+            'mobil_android_id' => 'string',
         ];
 
         protected $fillable = [
