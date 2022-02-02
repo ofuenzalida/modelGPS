@@ -47,7 +47,7 @@
             'pumps_id',
         ];
 
-        public function guard()
+        public function guardModel()
         {
             return $this->belongsTo(GuardModel::class, 'guards_id');
         }
