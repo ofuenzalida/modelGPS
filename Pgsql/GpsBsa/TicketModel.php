@@ -2,6 +2,11 @@
 
     namespace App\Models\Bsa\Pgsql\GpsBsa;
 
+    use App\Models\GpsJob\Plant\PlantModel;
+    use App\Models\GpsJob\Ticket\TicketHasCoverageHasPlantModel;
+    use App\Models\GpsJob\Ticket\TicketStateModel;
+    use App\Models\GpsJob\Ticket\TicketXGeofenceModel;
+    use App\Models\GpsJob\Vehicle\VehicleModel;
     use Carbon\Carbon;
     use Illuminate\Database\Eloquent\Collection;
     use Illuminate\Database\Eloquent\Model;
@@ -311,6 +316,19 @@
             'count_vehicle',
         ];
 
+        /**
+         * Validation rules
+         *
+         * @var array
+         */
+        public static $rules = [];
+        /**
+         * Validation rules
+         *
+         * @var array
+         */
+        public static $messages = [];
+
         public function plant()
         {
             return $this->belongsTo(PlantModel::class, 'plants_id');
@@ -342,4 +360,500 @@
         {
             return $this->hasMany(TicketsMovementModel::class, 'tickets_id');
         }
+
+
+        public function status()
+        {
+            return $this->hasOne(TicketStateModel::class, 'tickets_id');
+        }
+
+        /**
+         * ticketsStatuses
+         *
+         * @return \Illuminate\Database\Eloquent\Relations\HasMany
+         */
+        public function ticketsStatuses()
+        {
+            return $this->hasMany(TicketStateModel::class, 'tickets_id');
+        }
+
+        /**
+         * ticketsHasCoveragesHasPlants
+         *
+         * @return \Illuminate\Database\Eloquent\Relations\HasMany
+         */
+        public function ticketsHasCoveragesHasPlants()
+        {
+            return $this->hasMany(TicketHasCoverageHasPlantModel::class, 'tickets_id');
+        }
+
+        /**
+         * ticketsXGeofences
+         *
+         * @return \Illuminate\Database\Eloquent\Relations\HasMany
+         */
+        public function ticketsXGeofences()
+        {
+            return $this->hasMany(TicketXGeofenceModel::class, 'ticket_id');
+        }
+
+        /**
+         * ticketsStatuses
+         *
+         * @return \Illuminate\Database\Eloquent\Relations\HasMany
+         */
+        public function ticketStatus()
+        {
+            return $this->hasOne(TicketStateModel::class, 'tickets_id');
+        }
+
+        /**
+         * truck
+         *
+         * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+         */
+        public function truck()
+        {
+            return $this->belongsTo(VehicleModel::class, 'vehicles_id');
+        }
+
+
+        public static function countAllTicketDay($date)
+        {
+            return DB::table('tickets')
+                     ->where(function($q) use ($date)
+                     {
+                         $q->where('created_at', '>=', $date.' 00:00:00')
+                           ->where('created_at', '<=', $date.' 23:59:59');
+                     })
+                     ->count();
+        }
+
+        public static function countTicketState($date, $plant = NULL, $coverage_within = 1, $state = 2)
+        {
+            if($state)
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where('plants_id', trim($plant))
+                    ///->where('coverage_within', $coverage_within)
+                         ->where('state', $state)
+                         ->count();
+            }
+            elseif(!is_null($plant))
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where('plants_id', trim($plant))
+                    ///->where('coverage_within', $coverage_within)
+                         ->count();
+            }
+            else
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where('coverage_within', $coverage_within)
+                         ->count();
+            }
+        }
+
+
+        /**
+         * Retorna la suma de carga total programada en M3
+         *
+         * @param $date
+         *
+         * @return
+         */
+        public static function sumCycleProgrammed($date, $plant = NULL)
+        {
+            if(!is_null($plant))
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where(function($q)
+                         {
+                             $q->where('state', 2)     /// ACK
+                               ->orWhere('state', 4)   /// A OBRA
+                               ->orWhere('state', 5)   /// EN OBRA
+                               ->orWhere('state', 8)   /// DESCARGANDO
+                               ->orWhere('state', 12)  /// A PLANTA
+                               ->orWhere('state', 13); /// EN PLANTA
+                         })
+                         ->where('plants_id', trim($plant))
+                    ///->where('coverage_within', 1)
+                         ->sum('t_m_tp_ji_t_m_tp_ji_ticket_qty');
+            }
+            else
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where(function($q)
+                         {
+                             $q->where('state', 2)     /// ACK
+                               ->orWhere('state', 4)   /// A OBRA
+                               ->orWhere('state', 5)   /// EN OBRA
+                               ->orWhere('state', 8)   /// DESCARGANDO
+                               ->orWhere('state', 12)  /// A PLANTA
+                               ->orWhere('state', 13); /// EN PLANTA
+                         })
+                    ///->where('coverage_within', 1)
+                         ->sum('t_m_tp_ji_t_m_tp_ji_ticket_qty');
+            }
+
+        }
+
+        /**
+         * Retorna la suma total de carga incompleta en M3
+         *
+         * @param $date
+         *
+         * @return mixed
+         */
+        public static function sumCycleIncompleted($date, $plant = NULL)
+        {
+            if(!is_null($plant))
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where(function($q)
+                         {
+                             $q->where('state', 2)     /// ACK
+                               ->orWhere('state', 4)   /// A OBRA
+                               ->orWhere('state', 5)   /// EN OBRA
+                               ->orWhere('state', 8)   /// DESCARGANDO
+                               ->orWhere('state', 12);  /// A PLANTA
+                             /// ->orWhere('state', 13); /// EN PLANTA
+                         })
+                         ->where('plants_id', trim($plant))
+                    ///->where('coverage_within', 1)
+                         ->sum('t_m_tp_ji_t_m_tp_ji_ticket_qty');
+            }
+            else
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where(function($q)
+                         {
+                             $q->where('state', 2)     /// ACK
+                               ->orWhere('state', 4)   /// A OBRA
+                               ->orWhere('state', 5)   /// EN OBRA
+                               ->orWhere('state', 8)   /// DESCARGANDO
+                               ->orWhere('state', 12);  /// A PLANTA
+                             /// ->orWhere('state', 13); /// EN PLANTA
+                         })
+                    ///->where('coverage_within', 1)
+                         ->sum('t_m_tp_ji_t_m_tp_ji_ticket_qty');
+            }
+
+        }
+
+        /**
+         * Retorna la suma total de carga completada, Ciclo Cerrado
+         *
+         * @param $date
+         *
+         * @return mixed
+         */
+        public static function sumCycleCompleted($date, $plant = NULL)
+        {
+            if(!is_null($plant))
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where(function($q)
+                         {
+                             $q->where('state', 13);  /// EN PLANTA
+                         })
+                         ->where('plants_id', trim($plant))
+                    ///->where('coverage_within', 1)
+                         ->sum('t_m_tp_ji_t_m_tp_ji_ticket_qty');
+            }
+            else
+            {
+                return DB::table('tickets')
+                         ->where(function($q) use ($date)
+                         {
+                             $q->where('created_at', '>=', $date.' 00:00:00')
+                               ->where('created_at', '<=', $date.' 23:59:59');
+                         })
+                         ->where(function($q)
+                         {
+                             $q->where('state', 13);  /// EN PLANTA
+                         })
+                    ///->where('plants_id', trim($plant))
+                    ///->where('coverage_within', 1)
+                         ->sum('t_m_tp_ji_t_m_tp_ji_ticket_qty');
+            }
+        }
+
+        /**
+         * Retorna la suma total de tickets para una fecha, estado y planta (Boca)
+         *
+         * @param $date
+         *
+         * @return mixed
+         */
+        public static function countTicketLocationPlant($date, $plant, $location)
+        {
+
+            return DB::table('tickets')
+                     ->where(function($q) use ($date)
+                     {
+                         $q->where('created_at', '>=', $date.' 00:00:00')
+                           ->where('created_at', '<=', $date.' 23:59:59');
+                     })
+                     ->where('plants_id', trim($plant))
+                     ->where('state', $location)
+                     ->count();
+        }
+
+        public static function getTicketLocationPlant($date, $plant)
+        {
+
+            return TicketModel::select()
+                              ->whereBetween('created_at', [
+                                  $date.' 00:00:00',
+                                  $date.' 23:59:59',
+                              ])
+                              ->where('plants_id', $plant)
+                              ->orderBy('created_at', 'desc')
+                              ->limit(10)
+                              ->get();
+        }
+
+        public static function allTicketsByUser($user_id = NULL, $date = NULL)
+        {
+            if(is_null($date) || ($date == ""))
+            {
+                return DB::table('tickets')
+                         ->select('tickets.*', 'plants.addr_line_1')
+                         ->join('plants_has_users', 'tickets.plants_id', '=', 'plants_has_users.plants_id')
+                         ->join('plants', 'tickets.plants_id', '=', 'plants.id')
+                         ->where('plants_has_users.view_vehicle', TRUE)
+                         ->where('plants_has_users.users_id', $user_id)
+                         ->where('tickets.created_at', '>=', date('Y-m-d').' 00:00:00')
+                         ->where('tickets.created_at', '<=', date('Y-m-d').' 23:59:59')
+                         ->whereNotNull('tickets.plants_id')
+                         ->get();
+            }
+            else
+            {
+                return DB::table('tickets')
+                         ->select('tickets.*', 'plants.addr_line_1')
+                         ->join('plants_has_users', 'tickets.plants_id', '=', 'plants_has_users.plants_id')
+                         ->join('plants', 'tickets.plants_id', '=', 'plants.id')
+                         ->where('plants_has_users.view_vehicle', TRUE)
+                         ->where('plants_has_users.users_id', $user_id)
+                         ->where('tickets.created_at', '>=', $date.' 00:00:00')
+                         ->where('tickets.created_at', '<=', $date.' 23:59:59')
+                         ->whereNotNull('tickets.plants_id')
+                         ->get();
+            }
+        }
+
+        /**
+         *  Se muestra el listado de tickets segun perfil del usuario para el dia y que cumplan las siguientes
+         *  condiciones:
+         *       1. que aun no esten cerrados.
+         *       2. que no hayan sido eliminados.
+         *       3. que sea del tipo de OBRA (5 = PAVIMENTOS)
+         */
+        public static function editAllTicketsByUser($user_id = NULL)
+        {
+            return DB::table('tickets')
+                     ->select('tickets.*', 'plants.addr_line_1')
+                     ->join('plants_has_users', 'tickets.plants_id', '=', 'plants_has_users.plants_id')
+                     ->join('plants', 'tickets.plants_id', '=', 'plants.id')
+                     ->join('service_pricing_worksheet', 'tickets.t_m_tp_sj_a_postal_code', '=', 'service_pricing_worksheet.jobid')
+                     ->where('plants_has_users.view_vehicle', TRUE)
+                     ->where('plants_has_users.users_id', $user_id)
+                     ->where('tickets.created_at', '>=', date('Y-m-d').' 00:00:00')
+                     ->where('tickets.created_at', '<=', date('Y-m-d').' 23:59:59')
+                     ->where('tickets.state', '<', 13)
+                     ->whereNull('tickets.deleted_at')
+                     ->whereNotNull('tickets.plants_id')
+                     ->where('service_pricing_worksheet.type_job', '=', 5)
+                     ->get();
+        }
+
+        /**
+         *  Se muestra el listado de tickets segun perfil del usuario para el dia y que cumplan las siguientes
+         *  condiciones:
+         *       1. que aun no esten cerrados.
+         *       2. que no hayan sido eliminados.
+         *       3. que sea del tipo de OBRA (5 = PAVIMENTOS)
+         */
+        public static function idEditAllTicketsByUser($user_id = NULL)
+        {
+            return DB::table('tickets')
+                     ->join('plants_has_users', 'tickets.plants_id', '=', 'plants_has_users.plants_id')
+                     ->join('plants', 'tickets.plants_id', '=', 'plants.id')
+                     ->join('service_pricing_worksheet', 'tickets.t_m_tp_sj_a_postal_code', '=', 'service_pricing_worksheet.jobid')
+                     ->where('plants_has_users.view_vehicle', TRUE)
+                     ->where('plants_has_users.users_id', $user_id)
+                     ->where('tickets.created_at', '>=', date('Y-m-d').' 00:00:00')
+                     ->where('tickets.created_at', '<=', date('Y-m-d').' 23:59:59')
+                     ->where('tickets.state', '<', 13)
+                     ->whereNull('tickets.deleted_at')
+                     ->whereNotNull('tickets.plants_id')
+                     ->where('service_pricing_worksheet.type_job', '=', 5)
+                     ->pluck('tickets.id')
+                     ->toArray();
+        }
+
+        public static function coverageTicketsByUser($user_id = NULL, $date = NULL, $coverage_within = [])
+        {
+            if(is_null($date) || ($date == ""))
+            {
+                return DB::table('tickets')
+                         ->select('tickets.*', 'plants.addr_line_1', 'tickets_status.*')
+                         ->join('plants_has_users', 'tickets.plants_id', '=', 'plants_has_users.plants_id')
+                         ->join('plants', 'tickets.plants_id', '=', 'plants.id')
+                         ->join('tickets_status', 'tickets.id', '=', 'tickets_status.tickets_id')
+                         ->where('plants_has_users.view_vehicle', TRUE)
+                         ->where('plants_has_users.users_id', $user_id)
+                         ->where('tickets.created_at', '>=', date('Y-m-d').' 00:00:00')
+                         ->where('tickets.created_at', '<=', date('Y-m-d').' 23:59:59')
+                         ->whereNotNull('tickets.plants_id')
+                         ->whereIn('coverage_within', $coverage_within)
+                         ->get();
+            }
+            else
+            {
+                return DB::table('tickets')
+                         ->select('tickets.*', 'plants.addr_line_1', 'tickets_status.*')
+                         ->join('plants_has_users', 'tickets.plants_id', '=', 'plants_has_users.plants_id')
+                         ->join('plants', 'tickets.plants_id', '=', 'plants.id')
+                         ->join('tickets_status', 'tickets.id', '=', 'tickets_status.tickets_id')
+                         ->where('plants_has_users.view_vehicle', TRUE)
+                         ->where('plants_has_users.users_id', $user_id)
+                         ->where('tickets.created_at', '>=', $date.' 00:00:00')
+                         ->where('tickets.created_at', '<=', $date.' 23:59:59')
+                         ->whereNotNull('tickets.plants_id')
+                         ->whereIn('coverage_within', $coverage_within)
+                         ->get();
+            }
+        }
+
+
+        public static function getTicketsByUser($user_id = NULL)
+        {
+            $tickesData = [];
+
+            if(!is_null($user_id))
+            {
+
+
+                $tickesData = DB::select(DB::raw("SELECT
+                                                        p.*
+                                                      FROM
+                                                        plants_has_users AS phu
+                                                      INNER JOIN
+                                                        plants AS p
+                                                      ON
+                                                        (p.id = phu.plants_id)
+                                                      WHERE
+                                                        phu.users_id = ".$user_id."
+                                                      ORDER BY p.name ASC"));
+                if(!empty($tickesData))
+                {
+                    foreach($tickesData as $td)
+                    {
+                        $tickets     = DB::select(DB::raw("SELECT
+                                                                    t.*
+                                                               FROM
+                                                                    tickets AS t
+                                                               WHERE
+                                                                    t.plants_id = ".$td->id."
+                                                               AND
+                                                                    (
+                                                                        t.created_at >='".date('Y-m-d')." 00:00:00'
+                                                                     AND
+                                                                        t.created_at <= '".date('Y-m-d')." 23:59:59'
+                                                                    )"));
+                        $td->tickets = $tickets;
+                    }
+                }
+
+                return $tickesData;
+
+            }
+        }
+
+        public static function ticketsOutGeofence($date_from = NULL, $date_until = NULL, $array_plant = [])
+        {
+            return DB::table('tickets')
+                     ->select('tickets.*', 'plants.addr_line_1', 'tickets_status.*')
+                     ->join('plants', 'tickets.plants_id', '=', 'plants.id')
+                     ->join('tickets_status', 'tickets.id', '=', 'tickets_status.tickets_id')
+                     ->where('tickets.created_at', '>=', $date_from.' 00:00:00')
+                     ->where('tickets.created_at', '<=', $date_until.' 23:59:59')
+                     ->whereNotNull('tickets.plants_id')
+                     ->whereIn('tickets.plants_id', $array_plant)
+                     ->whereIn('tickets_status.job', [2])
+                     ->orderBy('plants.addr_line_1', 'ASC')
+                     ->get();
+        }
+
+        public static function useApplicationOnBoard($date_from = NULL, $date_until = NULL, $array_plant = [])
+        {
+            return DB::table('tickets')
+                     ->select('tickets.vehicle_unit_code as mixer', 'tickets.t_m_tp_sd_a_full_address as planta', 'tickets.t_m_tp_ss_id as boca', 'tickets.t_m_tp_ji_ticket_code as ticket', 'tickets.t_m_tp_ji_t_m_tp_ji_ticket_qty as mts3', 'tickets.created_at as creado', 'tickets_status.unload_start as inicio_descarga', 'tickets.t_m_tp_sj_a_postal_code as obra', 'tickets.t_m_tp_sj_a_full_address as direccion', 'drivers.name as driver_name', 'drivers.last_name as driver_last_name', 'tickets.unload_button as uso_boton', 'tickets.vehicles_id', 'vehicles.drivers_id')
+                     ->leftjoin('plants', 'tickets.plants_id', '=', 'plants.id')
+                     ->leftjoin('tickets_status', 'tickets.id', '=', 'tickets_status.tickets_id')
+                     ->leftjoin('vehicles', 'tickets.vehicles_id', '=', 'vehicles.id')
+                     ->leftjoin('drivers', 'vehicles.drivers_id', '=', 'drivers.id')
+                     ->where('tickets.created_at', '>=', $date_from.' 00:00:00')
+                     ->where('tickets.created_at', '<=', $date_until.' 23:59:59')
+                     ->whereNotNull('tickets.plants_id')
+                     ->whereNull('tickets.deleted_at')
+                     ->whereIn('tickets.plants_id', $array_plant)
+                     ->get();
+        }
+
+        public static function ticketsRepeat($date_from = NULL, $date_until = NULL)
+        {
+            return DB::table('tickets')
+                     ->select('tickets.id', 'tickets.t_m_tp_ji_ticket_code', 'tickets.t_m_tp_sj_a_postal_code')
+                     ->where('tickets.created_at', '>=', $date_from.' 00:00:00')
+                     ->where('tickets.created_at', '<=', $date_until.' 23:59:59')
+                     ->whereNotNull('tickets.plants_id')
+                ///->whereIn('tickets.plants_id', $array_plant)
+                     ->orderBy('tickets.t_m_tp_ji_ticket_code', 'ASC')
+                     ->get();
+        }
+
     }
