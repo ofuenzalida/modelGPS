@@ -106,7 +106,7 @@
             return $this->hasMany(MobileAppSoModel::class, 'plants_id');
         }
 
-        public function plants_features()
+        public function plantsFeatures()
         {
             return $this->hasMany(PlantsFeatureModel::class, 'plants_id');
         }
