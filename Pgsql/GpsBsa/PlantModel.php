@@ -109,7 +109,7 @@
 
         public function plantsFeatures()
         {
-            return $this->hasMany(PlantsFeatureModel::class, 'plants_id');
+            return $this->hasOne(PlantsFeatureModel::class, 'plants_id');
         }
 
         public function users()
