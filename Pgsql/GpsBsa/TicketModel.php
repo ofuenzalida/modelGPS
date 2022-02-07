@@ -2,11 +2,9 @@
 
     namespace App\Models\Bsa\Pgsql\GpsBsa;
 
-    use App\Models\Bsa\Pgsql\GpsBsa\PlantModel;
     use App\Models\GpsJob\Ticket\TicketHasCoverageHasPlantModel;
     use App\Models\GpsJob\Ticket\TicketStateModel;
     use App\Models\GpsJob\Ticket\TicketXGeofenceModel;
-    use App\Models\Bsa\Pgsql\GpsBsa\VehicleModel;
     use Carbon\Carbon;
     use Illuminate\Database\Eloquent\Collection;
     use Illuminate\Database\Eloquent\Model;

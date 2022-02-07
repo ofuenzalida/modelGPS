@@ -3,10 +3,10 @@
     namespace App\Models\Bsa\Pgsql\GpsBsa;
 
     use Carbon\Carbon;
+    use DB;
     use Illuminate\Database\Eloquent\Collection;
     use Illuminate\Database\Eloquent\Model;
     use Illuminate\Database\Eloquent\SoftDeletes;
-    use DB;
 
     /**
      * Class DeviceModel
