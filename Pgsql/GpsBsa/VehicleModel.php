@@ -20,7 +20,7 @@
      * @property string|null                  $truck_type
      * @property string|null                  $min_load_size
      * @property string|null                  $max_load_size
-     * @property int|null                     $assgn_plant_code
+     * @property string|null                  $assgn_plant_code
      * @property string|null                  $prim_trlr_code
      * @property int|null                     $signl_unit_code
      * @property int|null                     $inactive_code
@@ -89,7 +89,7 @@
         protected $table      = 'vehicles';
 
         protected $casts = [
-            'assgn_plant_code' => 'int',
+            'assgn_plant_code' => 'string',
             'signl_unit_code'  => 'int',
             'inactive_code'    => 'int',
             'gps_imei'         => 'int',
