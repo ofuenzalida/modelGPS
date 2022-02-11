@@ -344,9 +344,9 @@
                         ->withTimestamps();
         }
 
-        public function tickets_statuses()
+        public function ticketsStatus()
         {
-            return $this->hasMany(TicketsStatusModel::class, 'tickets_id');
+            return $this->hasOne(TicketsStatusModel::class, 'tickets_id');
         }
 
         public function tickets_x_geofences()
