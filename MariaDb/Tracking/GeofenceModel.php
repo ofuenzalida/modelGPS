@@ -49,18 +49,18 @@
         ];
 
         protected $fillable = [
-            'user_id',
-            'group_id',
-            'active',
-            'name',
-            'coordinates',
-            'polygon',
-            'polygon_color',
-            'polygon_color_border',
-            'polygon_color_tag',
-            'type',
-            'radius',
-            'center',
+//            'user_id',
+//            'group_id',
+//            'active',
+//            'name',
+//            'coordinates',
+//            'polygon',
+//            'polygon_color',
+//            'polygon_color_border',
+//            'polygon_color_tag',
+//            'type',
+//            'radius',
+//            'center',
         ];
 
         public function geofence_group()
