@@ -770,11 +770,8 @@
         public static function getTicketsByUser($user_id = NULL)
         {
             $tickesData = [];
-
             if(!is_null($user_id))
             {
-
-
                 $tickesData = DB::select(DB::raw("SELECT
                                                         p.*
                                                       FROM
@@ -790,7 +787,8 @@
                 {
                     foreach($tickesData as $td)
                     {
-                        $tickets     = DB::select(DB::raw("SELECT
+                        $tickets     = DB::select(DB::raw("
+                                                               SELECT
                                                                     t.*
                                                                FROM
                                                                     tickets AS t
@@ -801,7 +799,10 @@
                                                                         t.created_at >='".date('Y-m-d')." 00:00:00'
                                                                      AND
                                                                         t.created_at <= '".date('Y-m-d')." 23:59:59'
-                                                                    )"));
+                                                                    )
+                                                               AND
+                                                                    t.delete_geofence IS NULL 
+                                                                    "));
                         $td->tickets = $tickets;
                     }
                 }
